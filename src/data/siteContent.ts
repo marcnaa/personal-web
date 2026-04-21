@@ -33,21 +33,6 @@ export type SiteContent = {
     headline: string;
     moments: TimelineMoment[];
   };
-  life: {
-    noteKicker: string;
-    noteHeadline: string;
-    noteBody: string;
-    counterKicker: string;
-    counterAriaLabel: string;
-    yearsLabel: string;
-    daysLabel: string;
-    hoursLabel: string;
-    minutesLabel: string;
-    secondsLabel: string;
-    counterHeadline: string;
-    counterBody: string;
-    sinceLabel: string;
-  };
   now: {
     kicker: string;
     headline: string;
@@ -201,22 +186,6 @@ export const siteContent: Record<Language, SiteContent> = {
         },
       ],
     },
-    life: {
-      noteKicker: "Still collecting",
-      noteHeadline: "This trail is not finished.",
-      noteBody:
-        "I will keep adding the small moments that explain how I got here: things I opened, tried, broke, fixed and kept thinking about.",
-      counterKicker: "About",
-      counterAriaLabel: "Time Marc has been alive",
-      yearsLabel: "years",
-      daysLabel: "days",
-      hoursLabel: "hours",
-      minutesLabel: "minutes",
-      secondsLabel: "seconds",
-      counterHeadline: "Learning, building, and counting.",
-      counterBody: "More or less this much time being curious.",
-      sinceLabel: "Since October 29, 2007.",
-    },
     now: {
       kicker: "Now",
       headline: "I do not just want to write code. I want to build products that feel useful, fast and considered.",
@@ -329,22 +298,6 @@ export const siteContent: Record<Language, SiteContent> = {
         },
       ],
     },
-    life: {
-      noteKicker: "Todavía recopilando",
-      noteHeadline: "Esta historia no está cerrada.",
-      noteBody:
-        "Iré añadiendo los momentos pequeños que explican cómo he llegado hasta aquí: cosas que abrí, probé, rompí, arreglé y seguí pensando.",
-      counterKicker: "Más o menos",
-      counterAriaLabel: "Tiempo que Marc lleva vivo",
-      yearsLabel: "años",
-      daysLabel: "días",
-      hoursLabel: "horas",
-      minutesLabel: "minutos",
-      secondsLabel: "segundos",
-      counterHeadline: "Aprendiendo, construyendo y contando.",
-      counterBody: "Más o menos todo este tiempo teniendo curiosidad.",
-      sinceLabel: "Desde el 29 de octubre de 2007.",
-    },
     now: {
       kicker: "Ahora",
       headline: "No me interesa solo escribir código. Me interesa construir productos útiles, rápidos y pensados con cuidado.",
@@ -456,22 +409,6 @@ export const siteContent: Record<Language, SiteContent> = {
           ...sharedTimelineMedia.mwc,
         },
       ],
-    },
-    life: {
-      noteKicker: "Encara recopilant",
-      noteHeadline: "Aquesta història no està tancada.",
-      noteBody:
-        "Aniré afegint els petits moments que expliquen com he arribat fins aquí: coses que vaig obrir, provar, trencar, arreglar i continuar pensant.",
-      counterKicker: "Més o menys",
-      counterAriaLabel: "Temps que en Marc porta viu",
-      yearsLabel: "anys",
-      daysLabel: "dies",
-      hoursLabel: "hores",
-      minutesLabel: "minuts",
-      secondsLabel: "segons",
-      counterHeadline: "Aprenent, construint i comptant.",
-      counterBody: "Més o menys tot aquest temps tenint curiositat.",
-      sinceLabel: "Des del 29 d’octubre de 2007.",
     },
     now: {
       kicker: "Ara",

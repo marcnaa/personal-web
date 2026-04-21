@@ -16,7 +16,12 @@ export function TimelineSection({ content }: TimelineSectionProps) {
 
         <div className="timeline-list">
           {content.moments.map((moment, index) => (
-            <TimelineItem moment={moment} index={index} key={`${moment.dateLabel}-${moment.title}`} />
+            <TimelineItem
+              moment={moment}
+              index={index}
+              key={`${moment.dateLabel}-${moment.title}`}
+              themeZone={index === content.moments.length - 1 ? "dark" : undefined}
+            />
           ))}
         </div>
       </div>

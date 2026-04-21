@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { ContactSection } from "./components/ContactSection";
 import { HeroSection } from "./components/HeroSection";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
-import { LifeCounterSection } from "./components/LifeCounterSection";
 import { NowSection } from "./components/NowSection";
 import { TimelineSection } from "./components/TimelineSection";
 import { siteContent, type Language } from "./data/siteContent";
@@ -59,7 +58,6 @@ export default function App() {
       />
       <HeroSection content={content.hero} metaItems={content.meta} socialAriaLabel={content.socialAriaLabel} />
       <TimelineSection content={content.timeline} />
-      <LifeCounterSection content={content.life} />
       <NowSection content={content.now} />
       <ContactSection content={content.contact} socialAriaLabel={content.socialAriaLabel} />
     </main>

@@ -5,11 +5,12 @@ import { PhotoPlaceholder } from "./PhotoPlaceholder";
 type TimelineItemProps = {
   moment: TimelineMoment;
   index: number;
+  themeZone?: "light" | "dark";
 };
 
-export function TimelineItem({ moment, index }: TimelineItemProps) {
+export function TimelineItem({ moment, index, themeZone }: TimelineItemProps) {
   return (
-    <article className="timeline-item" data-reveal>
+    <article className="timeline-item" data-reveal data-theme-zone={themeZone}>
       <div className="timeline-marker" aria-hidden="true">
         <span>{String(index + 1).padStart(2, "0")}</span>
       </div>
