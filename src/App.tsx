@@ -10,6 +10,19 @@ import { useInitialHashScroll } from "./hooks/useInitialHashScroll";
 import { useReveal } from "./hooks/useReveal";
 import { useScrollTheme } from "./hooks/useScrollTheme";
 
+const documentTitles: Record<Language, string> = {
+  en: "Marc Noguera — Software Engineer (React, Python, Swift)",
+  es: "Marc Noguera — Ingeniero de software (React, Python, Swift)",
+  ca: "Marc Noguera — Enginyer de software (React, Python, Swift)",
+};
+
+function setMetaContent(selector: string, value: string) {
+  const element = document.head.querySelector<HTMLMetaElement>(selector);
+  if (element) {
+    element.content = value;
+  }
+}
+
 export default function App() {
   const [language, setLanguage] = useState<Language>("en");
   const content = siteContent[language];
@@ -20,7 +33,22 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = language;
-  }, [language]);
+    document.title = documentTitles[language];
+
+    const description = `${content.hero.ledePrefix}${content.hero.ledeMark}${content.hero.ledeSuffix}`;
+    setMetaContent('meta[name="description"]', description);
+    setMetaContent('meta[property="og:description"]', description);
+    setMetaContent('meta[name="twitter:description"]', description);
+    setMetaContent('meta[property="og:title"]', documentTitles[language]);
+    setMetaContent('meta[name="twitter:title"]', documentTitles[language]);
+
+    const ogLocale: Record<Language, string> = {
+      en: "en_US",
+      es: "es_ES",
+      ca: "ca_ES",
+    };
+    setMetaContent('meta[property="og:locale"]', ogLocale[language]);
+  }, [language, content]);
 
   return (
     <main className="site-shell">

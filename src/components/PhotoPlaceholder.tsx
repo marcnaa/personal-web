@@ -13,6 +13,8 @@ export function PhotoPlaceholder({ moment }: PhotoPlaceholderProps) {
           <img
             alt={moment.title}
             src={moment.image}
+            loading="lazy"
+            decoding="async"
             style={{ "--image-position": moment.imagePosition ?? "center" } as CSSProperties}
           />
           <span>{moment.caption}</span>

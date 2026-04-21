@@ -46,10 +46,16 @@ export function HeroSection({ content, metaItems, socialAriaLabel }: HeroSection
             >
               <span className="portrait-coin">
                 <span className="portrait-face portrait-face--front">
-                  <img alt="Marc Noguera" src="/profile-real.jpg" />
+                  <img
+                    alt="Portrait of Marc Noguera, software engineer"
+                    src="/profile-real.jpg"
+                    width="480"
+                    height="480"
+                    fetchPriority="high"
+                  />
                 </span>
                 <span className="portrait-face portrait-face--back">
-                  <img alt={content.aiAlt} src="/profile-alternative.png" />
+                  <img alt={content.aiAlt} src="/profile-alternative.png" width="480" height="480" loading="lazy" />
                 </span>
               </span>
             </button>
