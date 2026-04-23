@@ -47,6 +47,20 @@ export type SiteContent = {
     headline: string;
     body: string;
   };
+  game: {
+    kicker: string;
+    headline: string;
+    body: string;
+    buttonLabel: string;
+    scoreLabel: string;
+    bestLabel: string;
+    restartLabel: string;
+    loadingLabel: string;
+    errorLabel: string;
+    gameOverTitle: string;
+    finalScoreLabel: string;
+    retryLabel: string;
+  };
 };
 
 export const languageOptions: Array<{ code: Language; label: string; name: string }> = [
@@ -210,6 +224,20 @@ export const siteContent: Record<Language, SiteContent> = {
       headline: "Still learning, still building, still curious.",
       body: "I am interested in thoughtful products, useful systems, clean interfaces and the kind of work that keeps revealing new things.",
     },
+    game: {
+      kicker: "Tiny break",
+      headline: "Touch some grass.",
+      body: "A small hidden climber at the bottom of the page. Help the goat jump through the sky and see how high you can go.",
+      buttonLabel: "Touch some grass",
+      scoreLabel: "Score",
+      bestLabel: "Best",
+      restartLabel: "Restart",
+      loadingLabel: "Growing the grass...",
+      errorLabel: "The meadow did not load. Try refreshing the page.",
+      gameOverTitle: "You fell",
+      finalScoreLabel: "Final score",
+      retryLabel: "Retry",
+    },
   },
   es: {
     languageLabel: "Idioma",
@@ -322,6 +350,20 @@ export const siteContent: Record<Language, SiteContent> = {
       headline: "Sigo aprendiendo, sigo construyendo, sigo teniendo curiosidad.",
       body: "Me interesan los productos pensados con cuidado, los sistemas útiles, las interfaces limpias y el tipo de trabajo que te sigue enseñando cosas.",
     },
+    game: {
+      kicker: "Pausa pequeña",
+      headline: "Touch some grass.",
+      body: "Un minijuego escondido al final de la página. Ayuda a la cabra a saltar entre plataformas y mira hasta dónde puedes subir.",
+      buttonLabel: "Touch some grass",
+      scoreLabel: "Puntos",
+      bestLabel: "Mejor",
+      restartLabel: "Reiniciar",
+      loadingLabel: "Haciendo crecer la hierba...",
+      errorLabel: "La pradera no se ha cargado. Prueba a recargar la página.",
+      gameOverTitle: "Te has caído",
+      finalScoreLabel: "Puntuación",
+      retryLabel: "Reintentar",
+    },
   },
   ca: {
     languageLabel: "Idioma",
@@ -433,6 +475,20 @@ export const siteContent: Record<Language, SiteContent> = {
       kicker: "Contacte",
       headline: "Continuo aprenent, continuo construint, continuo tenint curiositat.",
       body: "M’interessen els productes pensats amb cura, els sistemes útils, les interfícies netes i aquella feina que et continua ensenyant coses.",
+    },
+    game: {
+      kicker: "Pausa petita",
+      headline: "Touch some grass.",
+      body: "Un minijoc amagat al final de la pàgina. Ajuda la cabra a saltar entre plataformes i mira fins on pots pujar.",
+      buttonLabel: "Touch some grass",
+      scoreLabel: "Punts",
+      bestLabel: "Millor",
+      restartLabel: "Reiniciar",
+      loadingLabel: "Fent créixer l’herba...",
+      errorLabel: "El prat no s’ha carregat. Prova de recarregar la pàgina.",
+      gameOverTitle: "Has caigut",
+      finalScoreLabel: "Puntuació",
+      retryLabel: "Torna-hi",
     },
   },
 };

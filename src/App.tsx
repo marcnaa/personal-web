@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ContactSection } from "./components/ContactSection";
+import { GrassGameSection } from "./components/GrassGameSection";
 import { HeroSection } from "./components/HeroSection";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
 import { NowSection } from "./components/NowSection";
@@ -60,6 +61,7 @@ export default function App() {
       <TimelineSection content={content.timeline} />
       <NowSection content={content.now} />
       <ContactSection content={content.contact} socialAriaLabel={content.socialAriaLabel} />
+      <GrassGameSection content={content.game} />
     </main>
   );
 }
