@@ -14,7 +14,7 @@ export function HeroSection({ content, metaItems, socialAriaLabel }: HeroSection
   const [isPortraitFlipped, setIsPortraitFlipped] = useState(false);
 
   return (
-    <section className="hero-section">
+    <section className="hero-section" id="top">
       <div className="section-inner hero-grid">
         <div className="hero-copy" data-reveal>
           <p className="section-kicker">{content.kicker}</p>
@@ -61,7 +61,6 @@ export function HeroSection({ content, metaItems, socialAriaLabel }: HeroSection
             </button>
             <PencilFrame className="portrait-frame" />
           </figure>
-          <p className={`portrait-note${isPortraitFlipped ? " is-hidden" : ""}`}>{content.portraitNote}</p>
           <p className={`portrait-ai-note${isPortraitFlipped ? " is-visible" : ""}`} aria-live="polite">
             <span>{content.aiNoteTitle}</span>
             {content.aiNoteText}

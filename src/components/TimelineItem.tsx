@@ -24,6 +24,17 @@ export function TimelineItem({ moment, index, themeZone }: TimelineItemProps) {
         </p>
         <h3>{moment.title}</h3>
         <p>{moment.note}</p>
+        {moment.link ? (
+          <a
+            className="timeline-link"
+            href={moment.link}
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            <span>{moment.linkLabel ?? moment.link}</span>
+            <span className="timeline-link__arrow" aria-hidden="true" />
+          </a>
+        ) : null}
       </div>
       <PhotoPlaceholder moment={moment} />
     </article>

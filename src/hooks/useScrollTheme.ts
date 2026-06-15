@@ -3,25 +3,25 @@ import { useEffect } from "react";
 export function useScrollTheme() {
   useEffect(() => {
     const root = document.documentElement;
-    const zones = Array.from(document.querySelectorAll<HTMLElement>("[data-theme-zone]"));
-
-    if (!zones.length) {
-      return;
-    }
-
     let frame = 0;
 
     const updateTheme = () => {
+      const zones = document.querySelectorAll<HTMLElement>("[data-theme-zone]");
+
+      if (!zones.length) {
+        return;
+      }
+
       const activationLine = window.innerHeight * 0.82;
-      const activeTheme = zones.reduce<"light" | "dark">((theme, zone) => {
+      let activeTheme: "light" | "dark" = "light";
+
+      zones.forEach((zone) => {
         const rect = zone.getBoundingClientRect();
 
         if (rect.top <= activationLine) {
-          return zone.dataset.themeZone === "dark" ? "dark" : "light";
+          activeTheme = zone.dataset.themeZone === "dark" ? "dark" : "light";
         }
-
-        return theme;
-      }, "light");
+      });
 
       root.dataset.theme = activeTheme;
     };

@@ -9,11 +9,42 @@ export type TimelineMoment = {
   visual: "computer" | "fan" | "apple" | "role" | "mwc";
   image?: string;
   imagePosition?: string;
+  link?: string;
+  linkLabel?: string;
+};
+
+export type MusicAlbum = {
+  id: string;
+  title: string;
+  year: string;
+  coverImage: string;
+  spotifyAlbumId: string;
+  vinylColor: string;
+  vinylAccent: string;
+  coverColor: string;
+  coverAccent: string;
+};
+
+export type MusicArtist = {
+  id: string;
+  name: string;
+  logoImage: string;
+  albums: MusicAlbum[];
 };
 
 export type SiteContent = {
   languageLabel: string;
   socialAriaLabel: string;
+  nav: {
+    ariaLabel: string;
+    home: string;
+    story: string;
+    now: string;
+    work: string;
+    music: string;
+    contact: string;
+    backToTop: string;
+  };
   meta: string[];
   hero: {
     kicker: string;
@@ -24,7 +55,6 @@ export type SiteContent = {
     contactAction: string;
     flipAriaLabel: string;
     aiAlt: string;
-    portraitNote: string;
     aiNoteTitle: string;
     aiNoteText: string;
   };
@@ -41,6 +71,28 @@ export type SiteContent = {
       title: string;
       text: string;
     }>;
+  };
+  work: {
+    kicker: string;
+    headline: string;
+    items: Array<{
+      tag: string;
+      name: string;
+      role: string;
+      text: string;
+      stack: string[];
+      link: string;
+      linkLabel: string;
+    }>;
+  };
+  music: {
+    kicker: string;
+    headline: string;
+    body: string;
+    openAlbumLabel: string;
+    closeAlbumLabel: string;
+    seeAllLabel: string;
+    artists: MusicArtist[];
   };
   contact: {
     kicker: string;
@@ -112,10 +164,179 @@ const sharedTimelineMedia = {
   },
 } satisfies Record<string, Pick<TimelineMoment, "visual" | "image" | "imagePosition">>;
 
+const sharedMusicArtists: MusicArtist[] = [
+  {
+    id: "conan-gray",
+    name: "Conan Gray",
+    logoImage: "/logo names/Conan_Gray_-_Wishbone_Logo.webp",
+    albums: [
+      {
+        id: "wishbone",
+        title: "Wishbone",
+        year: "2025",
+        coverImage: "/albums/wishbone.jpg",
+        spotifyAlbumId: "1Q0kTJx8DrQd8RJW9L7eIN",
+        vinylColor: "#141414",
+        vinylAccent: "#3a3a3a",
+        coverColor: "#141414",
+        coverAccent: "#d48362",
+      },
+      {
+        id: "found-heaven",
+        title: "Found Heaven",
+        year: "2024",
+        coverImage: "/albums/found heaven.jpg",
+        spotifyAlbumId: "39gMxRpFKgIVvw3krIIam5",
+        vinylColor: "#f5ec00",
+        vinylAccent: "#2c7d8d",
+        coverColor: "#f2e600",
+        coverAccent: "#2f8ca1",
+      },
+    ],
+  },
+  {
+    id: "taylor-swift",
+    name: "Taylor Swift",
+    logoImage: "/logo names/Taylor-Swift-Logo-2021.png",
+    albums: [
+      {
+        id: "reputation",
+        title: "reputation",
+        year: "2017",
+        coverImage: "/albums/reputation.jpg",
+        spotifyAlbumId: "6DEjYFkNZh67HP7R9PSZvv",
+        vinylColor: "#151515",
+        vinylAccent: "#9c9a94",
+        coverColor: "#d6d3cb",
+        coverAccent: "#171717",
+      },
+      {
+        id: "the-life-of-a-showgirl",
+        title: "The Life of a Showgirl",
+        year: "2025",
+        coverImage: "/albums/the life of a showgirl.jpg",
+        spotifyAlbumId: "4a6NzYL1YHRUgx9e3YZI6I",
+        vinylColor: "#ef5d1a",
+        vinylAccent: "#6eb8c2",
+        coverColor: "#ef5d1a",
+        coverAccent: "#3d9fb5",
+      },
+    ],
+  },
+  {
+    id: "olivia-rodrigo",
+    name: "Olivia Rodrigo",
+    logoImage: "/logo names/Olivia_Rodrigo_(Black).svg",
+    albums: [
+      {
+        id: "you-seem-pretty-sad",
+        title: "you seem pretty sad for a girl so in love",
+        year: "2026",
+        coverImage: "/albums/you seem pretty sad for a girl so in love.jpg",
+        spotifyAlbumId: "3WZZF72ihlKPZBS4zSsNHl",
+        vinylColor: "#d95f91",
+        vinylAccent: "#7d2545",
+        coverColor: "#f2a3bf",
+        coverAccent: "#bd2f62",
+      },
+      {
+        id: "guts",
+        title: "GUTS",
+        year: "2023",
+        coverImage: "/albums/guts.jpg",
+        spotifyAlbumId: "1xJHno7SmdVtZAtXbdbDZp",
+        vinylColor: "#6351b8",
+        vinylAccent: "#c8b8ff",
+        coverColor: "#6e55c8",
+        coverAccent: "#232052",
+      },
+      {
+        id: "sour",
+        title: "SOUR",
+        year: "2021",
+        coverImage: "/albums/sour.jpg",
+        spotifyAlbumId: "6s84u2TUpR3wdUv4NgKA2j",
+        vinylColor: "#c7a7df",
+        vinylAccent: "#7d4ab3",
+        coverColor: "#c9a8e6",
+        coverAccent: "#8d5bb7",
+      },
+    ],
+  },
+  {
+    id: "sabrina-carpenter",
+    name: "Sabrina Carpenter",
+    logoImage: "/logo names/sabrina.png",
+    albums: [
+      {
+        id: "short-n-sweet",
+        title: "Short n' Sweet",
+        year: "2024",
+        coverImage: "/albums/hort and sweet.jpg",
+        spotifyAlbumId: "3iPSVi54hsacKKl1xIR2eH",
+        vinylColor: "#a9d9ea",
+        vinylAccent: "#fff0c8",
+        coverColor: "#9ccfe5",
+        coverAccent: "#f4d58a",
+      },
+      {
+        id: "mans-best-friend",
+        title: "Man's Best Friend",
+        year: "2025",
+        coverImage: "/albums/man's best.jpg",
+        spotifyAlbumId: "1aqg30bNvLSWgShZgX4oop",
+        vinylColor: "#8b2d3a",
+        vinylAccent: "#f1c2a3",
+        coverColor: "#8b2d3a",
+        coverAccent: "#e4b08e",
+      },
+    ],
+  },
+  {
+    id: "lady-gaga",
+    name: "Lady Gaga",
+    logoImage: "/logo names/LadyGaga_2012-2013_Logo.webp",
+    albums: [
+      {
+        id: "born-this-way",
+        title: "Born This Way",
+        year: "2011",
+        coverImage: "/albums/born this way.jpg",
+        spotifyAlbumId: "2KkMVsxymoNR7hRmBcMttd",
+        vinylColor: "#6f7478",
+        vinylAccent: "#d8d8d3",
+        coverColor: "#777c82",
+        coverAccent: "#222224",
+      },
+      {
+        id: "mayhem",
+        title: "MAYHEM",
+        year: "2025",
+        coverImage: "/albums/mayhem.jpg",
+        spotifyAlbumId: "2MHUaRi9OCyTN02SoyRRBJ",
+        vinylColor: "#141414",
+        vinylAccent: "#3a3a3a",
+        coverColor: "#141414",
+        coverAccent: "#b31928",
+      },
+    ],
+  },
+];
+
 export const siteContent: Record<Language, SiteContent> = {
   en: {
     languageLabel: "Language",
     socialAriaLabel: "Contact links",
+    nav: {
+      ariaLabel: "Section navigation",
+      home: "Home",
+      story: "Story",
+      now: "Now",
+      work: "Work",
+      music: "Music",
+      contact: "Contact",
+      backToTop: "Back to top",
+    },
     meta: ["Igualada, Catalonia", "Software Engineer", "React · Python · Swift"],
     hero: {
       kicker: "Personal web",
@@ -126,7 +347,6 @@ export const siteContent: Record<Language, SiteContent> = {
       contactAction: "Contact",
       flipAriaLabel: "Flip profile photo easter egg",
       aiAlt: "AI-generated professional LinkedIn version of Marc",
-      portraitNote: "curiosity, still intact",
       aiNoteTitle: "AI test",
       aiNoteText:
         "Generated while testing image models. I asked for a more appropriate, professional LinkedIn version.",
@@ -186,8 +406,10 @@ export const siteContent: Record<Language, SiteContent> = {
         {
           dateLabel: "2024",
           title: "First role as a programmer",
-          note: "That curiosity started turning into real work. Building for users made it all feel concrete.",
+          note: "That curiosity started turning into real work at Nemeda. Building for users made it all feel concrete.",
           caption: "started building",
+          link: "https://nemeda.io",
+          linkLabel: "nemeda.io",
           ...sharedTimelineMedia.firstWork,
         },
         {
@@ -219,6 +441,39 @@ export const siteContent: Record<Language, SiteContent> = {
         },
       ],
     },
+    work: {
+      kicker: "What I build",
+      headline: "Where curiosity turns into things people actually use.",
+      items: [
+        {
+          tag: "Work · 2024 — Now",
+          name: "Nemeda",
+          role: "Software Engineer",
+          text: "AI solutions for companies. I build native iOS apps in Swift, web apps with React and Python, and product work like TWYD — features that stay scalable, maintainable and centered on the people using them.",
+          stack: ["Swift", "React", "Python"],
+          link: "https://nemeda.io",
+          linkLabel: "nemeda.io",
+        },
+        {
+          tag: "Personal project",
+          name: "OpenJibo — Jibo Revival",
+          role: "Infrastructure & app",
+          text: "Bringing Jibo back to life — the social robot that went silent when its servers shut down. With the revival community I work on part of the infrastructure and the app, restoring its functionality locally.",
+          stack: ["Infra", "App", "Reverse engineering"],
+          link: "https://www.jiborevived.com/",
+          linkLabel: "jiborevived.com",
+        },
+      ],
+    },
+    music: {
+      kicker: "Music I keep close",
+      headline: "A shelf of albums that live in my head.",
+      body: "Some albums you play once. Others just won't leave you alone. These are the second kind.",
+      openAlbumLabel: "Open {album} by {artist}",
+      closeAlbumLabel: "Close Spotify preview",
+      seeAllLabel: "Open the shelf",
+      artists: sharedMusicArtists,
+    },
     contact: {
       kicker: "Contact",
       headline: "Still learning, still building, still curious.",
@@ -242,6 +497,16 @@ export const siteContent: Record<Language, SiteContent> = {
   es: {
     languageLabel: "Idioma",
     socialAriaLabel: "Enlaces de contacto",
+    nav: {
+      ariaLabel: "Navegación de secciones",
+      home: "Inicio",
+      story: "Historia",
+      now: "Ahora",
+      work: "Trabajo",
+      music: "Música",
+      contact: "Contacto",
+      backToTop: "Volver arriba",
+    },
     meta: ["Igualada, Cataluña", "Ingeniero de software", "React · Python · Swift"],
     hero: {
       kicker: "Web personal",
@@ -252,7 +517,6 @@ export const siteContent: Record<Language, SiteContent> = {
       contactAction: "Contacto",
       flipAriaLabel: "Girar foto de perfil, easter egg",
       aiAlt: "Versión profesional de Marc para LinkedIn generada con IA",
-      portraitNote: "curiosidad intacta",
       aiNoteTitle: "Prueba con IA",
       aiNoteText:
         "La generé probando modelos de imagen. Le pedí una versión más apropiada y profesional para LinkedIn.",
@@ -312,8 +576,10 @@ export const siteContent: Record<Language, SiteContent> = {
         {
           dateLabel: "2024",
           title: "Primer puesto como programador",
-          note: "Esa curiosidad empezó a convertirse en trabajo real. Construir para usuarios hizo que todo se sintiera más concreto.",
+          note: "Esa curiosidad empezó a convertirse en trabajo real en Nemeda. Construir para usuarios hizo que todo se sintiera más concreto.",
           caption: "empezando a construir",
+          link: "https://nemeda.io",
+          linkLabel: "nemeda.io",
           ...sharedTimelineMedia.firstWork,
         },
         {
@@ -345,6 +611,39 @@ export const siteContent: Record<Language, SiteContent> = {
         },
       ],
     },
+    work: {
+      kicker: "Lo que construyo",
+      headline: "Donde la curiosidad se convierte en cosas que la gente usa de verdad.",
+      items: [
+        {
+          tag: "Trabajo · 2024 — Hoy",
+          name: "Nemeda",
+          role: "Software Engineer",
+          text: "Soluciones de IA para empresas. Desarrollo apps nativas de iOS en Swift, aplicaciones web con React y Python, y producto como TWYD — features escalables, mantenibles y centradas en quien las usa.",
+          stack: ["Swift", "React", "Python"],
+          link: "https://nemeda.io",
+          linkLabel: "nemeda.io",
+        },
+        {
+          tag: "Proyecto personal",
+          name: "OpenJibo — Jibo Revival",
+          role: "Infraestructura y app",
+          text: "Devolver la vida a Jibo, el robot social que se apagó cuando cerraron sus servidores. Con la comunidad de revival trabajo en parte de la infraestructura y en la app, restaurando su funcionalidad en local.",
+          stack: ["Infra", "App", "Ingeniería inversa"],
+          link: "https://www.jiborevived.com/",
+          linkLabel: "jiborevived.com",
+        },
+      ],
+    },
+    music: {
+      kicker: "Música que me gusta",
+      headline: "Una estantería de discos que viven en mi cabeza.",
+      body: "Hay discos que pones una vez y discos que no te dejan en paz. Estos son de los segundos.",
+      openAlbumLabel: "Abrir {album} de {artist}",
+      closeAlbumLabel: "Cerrar preview de Spotify",
+      seeAllLabel: "Abrir la estantería",
+      artists: sharedMusicArtists,
+    },
     contact: {
       kicker: "Contacto",
       headline: "Sigo aprendiendo, sigo construyendo, sigo teniendo curiosidad.",
@@ -368,6 +667,16 @@ export const siteContent: Record<Language, SiteContent> = {
   ca: {
     languageLabel: "Idioma",
     socialAriaLabel: "Enllaços de contacte",
+    nav: {
+      ariaLabel: "Navegació de seccions",
+      home: "Inici",
+      story: "Història",
+      now: "Ara",
+      work: "Feina",
+      music: "Música",
+      contact: "Contacte",
+      backToTop: "Tornar a dalt",
+    },
     meta: ["Igualada, Catalunya", "Enginyer de software", "React · Python · Swift"],
     hero: {
       kicker: "Web personal",
@@ -378,7 +687,6 @@ export const siteContent: Record<Language, SiteContent> = {
       contactAction: "Contacte",
       flipAriaLabel: "Girar la foto de perfil, easter egg",
       aiAlt: "Versió professional d’en Marc per a LinkedIn generada amb IA",
-      portraitNote: "curiositat intacta",
       aiNoteTitle: "Prova amb IA",
       aiNoteText:
         "La vaig generar provant models d’imatge. Li vaig demanar una versió més adequada i professional per a LinkedIn.",
@@ -438,8 +746,10 @@ export const siteContent: Record<Language, SiteContent> = {
         {
           dateLabel: "2024",
           title: "Primera feina com a programador",
-          note: "Aquella curiositat va començar a convertir-se en feina real. Construir per a usuaris va fer que tot fos més concret.",
+          note: "Aquella curiositat va començar a convertir-se en feina real a Nemeda. Construir per a usuaris va fer que tot fos més concret.",
           caption: "començant a construir",
+          link: "https://nemeda.io",
+          linkLabel: "nemeda.io",
           ...sharedTimelineMedia.firstWork,
         },
         {
@@ -470,6 +780,39 @@ export const siteContent: Record<Language, SiteContent> = {
           text: "Encara estic al principi de la meva carrera, però em prenc molt seriosament aprendre i fer bona feina.",
         },
       ],
+    },
+    work: {
+      kicker: "El que construeixo",
+      headline: "On la curiositat es converteix en coses que la gent fa servir de debò.",
+      items: [
+        {
+          tag: "Feina · 2024 — Avui",
+          name: "Nemeda",
+          role: "Software Engineer",
+          text: "Solucions d'IA per a empreses. Desenvolupo apps natives d'iOS en Swift, aplicacions web amb React i Python, i producte com TWYD — features escalables, mantenibles i centrades en qui les fa servir.",
+          stack: ["Swift", "React", "Python"],
+          link: "https://nemeda.io",
+          linkLabel: "nemeda.io",
+        },
+        {
+          tag: "Projecte personal",
+          name: "OpenJibo — Jibo Revival",
+          role: "Infraestructura i app",
+          text: "Tornar la vida a Jibo, el robot social que es va apagar quan van tancar els seus servidors. Amb la comunitat de revival treballo en part de la infraestructura i en l'app, restaurant la seva funcionalitat en local.",
+          stack: ["Infra", "App", "Enginyeria inversa"],
+          link: "https://www.jiborevived.com/",
+          linkLabel: "jiborevived.com",
+        },
+      ],
+    },
+    music: {
+      kicker: "Música que m'agrada",
+      headline: "Una prestatgeria de discos que viuen en el meu cap.",
+      body: "Hi ha discos que poses un cop i discos que no et deixen en pau. Aquests són dels segons.",
+      openAlbumLabel: "Obrir {album} de {artist}",
+      closeAlbumLabel: "Tancar preview de Spotify",
+      seeAllLabel: "Obrir la prestatgeria",
+      artists: sharedMusicArtists,
     },
     contact: {
       kicker: "Contacte",

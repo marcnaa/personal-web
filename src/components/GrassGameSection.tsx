@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { Link } from "react-router-dom";
 import type { SiteContent } from "../data/siteContent";
 import type { GameControl, GrassGameHandle } from "../game/grassClimber";
 
 type GrassGameSectionProps = {
   content: SiteContent["game"];
+  href?: string;
 };
 
 function seededRandom(seed: number) {
@@ -62,7 +64,7 @@ function GrassLayer({ variant }: { variant: "back" | "middle" | "front" }) {
   );
 }
 
-export function GrassGameSection({ content }: GrassGameSectionProps) {
+export function GrassGameSection({ content, href }: GrassGameSectionProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [teaserCollapsed, setTeaserCollapsed] = useState(false);
   const [score, setScore] = useState(0);
@@ -259,12 +261,19 @@ export function GrassGameSection({ content }: GrassGameSectionProps) {
           <p className="section-kicker">{content.kicker}</p>
           <h2>{content.headline}</h2>
           <p>{content.body}</p>
-          <button className="grass-button" type="button" onClick={openGame}>
-            {content.buttonLabel}
-          </button>
+          {href ? (
+            <Link className="grass-button" to={href}>
+              {content.buttonLabel}
+            </Link>
+          ) : (
+            <button className="grass-button" type="button" onClick={openGame}>
+              {content.buttonLabel}
+            </button>
+          )}
         </div>
       </div>
 
+      {href ? null : (
       <div className="grass-game-panel" ref={gamePanelRef} aria-hidden={!isOpen}>
         <div className="grass-game-toolbar">
           <div className="grass-scoreboard" aria-live="polite">
@@ -314,6 +323,7 @@ export function GrassGameSection({ content }: GrassGameSectionProps) {
           </div>
         </div>
       </div>
+      )}
     </section>
   );
 }
