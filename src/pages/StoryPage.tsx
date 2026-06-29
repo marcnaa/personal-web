@@ -1,9 +1,9 @@
-import { GrassGameSection } from "../components/GrassGameSection";
+import { TimelineSection } from "../components/TimelineSection";
 import { useReveal } from "../hooks/useReveal";
 import { useScrollTheme } from "../hooks/useScrollTheme";
 import { useLanguage } from "../i18n";
 
-export function PlayPage() {
+export function StoryPage() {
   const { content } = useLanguage();
 
   useScrollTheme();
@@ -11,7 +11,7 @@ export function PlayPage() {
 
   return (
     <div className="subpage">
-      <GrassGameSection content={content.game} />
+      <TimelineSection content={content.timeline} full />
     </div>
   );
 }

@@ -29,7 +29,7 @@ export function HomePage() {
       <WorkSection content={content.work} />
       <MusicTeaser content={content.music} />
       <ContactSection content={content.contact} socialAriaLabel={content.socialAriaLabel} />
-      <GrassGameSection content={content.game} href="/play" />
+      <GrassGameSection content={content.game} />
     </>
   );
 }

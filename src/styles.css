@@ -1113,6 +1113,78 @@ a {
   border-radius: 4px;
 }
 
+.timeline-list-wrap {
+  position: relative;
+}
+
+.timeline-list-wrap.is-preview {
+  /* La última fila visible se disuelve con el velo de abajo. */
+  padding-bottom: 8px;
+}
+
+/* El contenido se disuelve a transparente (deja ver el fondo real, que transiciona suave). */
+.timeline-list-wrap.is-preview .timeline-list {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 440px), transparent calc(100% - 80px));
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 440px), transparent calc(100% - 80px));
+}
+
+/* Velo SIN color: solo blur progresivo encima del contenido que se desvanece (evita el bloque al cambiar de tema). */
+.timeline-veil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 440px;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 52%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 52%);
+}
+
+.timeline-seefull-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.timeline-seefull {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 24px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition:
+    border-color 200ms ease,
+    gap 200ms ease,
+    transform 200ms ease;
+}
+
+.timeline-seefull:hover {
+  border-color: var(--line-strong);
+  gap: 13px;
+  transform: translateY(-2px);
+}
+
+.timeline-seefull__arrow {
+  width: 7px;
+  height: 7px;
+  border-top: 1.8px solid currentColor;
+  border-right: 1.8px solid currentColor;
+  rotate: 45deg;
+}
+
+.timeline-seefull:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .timeline-link {
   display: inline-flex;
   align-items: center;
@@ -2697,6 +2769,15 @@ a {
 
   .work-card__head h3 {
     font-size: 1.42rem;
+  }
+
+  .timeline-list-wrap.is-preview .timeline-list {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 320px), transparent calc(100% - 60px));
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 320px), transparent calc(100% - 60px));
+  }
+
+  .timeline-veil {
+    height: 320px;
   }
 
   .music-teaser {

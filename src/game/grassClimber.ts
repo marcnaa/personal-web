@@ -180,6 +180,9 @@ class GrassClimberScene extends Phaser.Scene {
       d: Phaser.Input.Keyboard.KeyCodes.D,
     }) as Record<"a" | "d", Phaser.Input.Keyboard.Key> | undefined;
 
+    /** Evita que las flechas/espacio hagan scroll de la página (y cierren el juego) mientras se juega. */
+    this.input.keyboard?.addCapture("LEFT,RIGHT,UP,DOWN,SPACE,A,D");
+
     this.options.onScore(0);
     this.options.onReady();
   }
@@ -423,7 +426,7 @@ class GrassClimberScene extends Phaser.Scene {
     const targetScrollY = this.player.y - gameHeight * 0.42;
 
     if (targetScrollY < camera.scrollY) {
-      camera.scrollY = Phaser.Math.Linear(camera.scrollY, targetScrollY, 0.08);
+      camera.scrollY = Phaser.Math.Linear(camera.scrollY, targetScrollY, 0.1);
     }
   }
 
@@ -514,7 +517,8 @@ class GrassClimberScene extends Phaser.Scene {
   }
 
   private emitLandingFeedback(platform: Phaser.Physics.Arcade.Sprite) {
-    this.cameras.main.shake(70, 0.0013);
+    /** Temblor mínimo: la squash-stretch y el polvo ya dan el feedback, evitamos el tembleque continuo. */
+    this.cameras.main.shake(45, 0.0005);
     this.tweens.killTweensOf(this.player);
     this.player.setScale(1.07, 0.93);
     this.tweens.add({

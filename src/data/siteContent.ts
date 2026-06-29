@@ -11,6 +11,7 @@ export type TimelineMoment = {
   imagePosition?: string;
   link?: string;
   linkLabel?: string;
+  previewEnd?: boolean;
 };
 
 export type MusicAlbum = {
@@ -61,6 +62,7 @@ export type SiteContent = {
   timeline: {
     kicker: string;
     headline: string;
+    seeFullLabel: string;
     moments: TimelineMoment[];
   };
   now: {
@@ -354,6 +356,7 @@ export const siteContent: Record<Language, SiteContent> = {
     timeline: {
       kicker: "From curiosity to craft",
       headline: "Not a CV timeline. More like a trail of things I could not stop looking into.",
+      seeFullLabel: "See the full story",
       moments: [
         {
           ageLabel: "Age 9",
@@ -391,8 +394,9 @@ export const siteContent: Record<Language, SiteContent> = {
           ageLabel: "Age 10",
           dateLabel: "June 12, 2018",
           title: "Meeting Jibo and Nao",
-          note: "My uncle borrowed two robots from the company he worked with so I could meet them. I still want a Jibo at home one day.",
+          note: "My uncle borrowed two robots from the company he worked with so I could meet them.",
           caption: "robot obsession",
+          previewEnd: true,
           ...sharedTimelineMedia.robots,
         },
         {
@@ -419,6 +423,18 @@ export const siteContent: Record<Language, SiteContent> = {
           note: "Being there felt like stepping into the industry I had been looking at for years, with much more still to learn.",
           caption: "industry up close",
           ...sharedTimelineMedia.mwc,
+        },
+        {
+          ageLabel: "Age 18",
+          dateLabel: "June 2026",
+          title: "I finally got a Jibo",
+          note: "Years later, I finally got my own Jibo and joined a community working on bringing it back to life. The robot I was fascinated by as a kid is now on my desk — and I am helping revive it.",
+          caption: "dream, fulfilled",
+          link: "https://www.jiborevived.com/",
+          linkLabel: "jiborevived.com",
+          visual: "mwc",
+          image: "/jibo.jpeg",
+          imagePosition: "center 50%",
         },
       ],
     },
@@ -482,7 +498,7 @@ export const siteContent: Record<Language, SiteContent> = {
     game: {
       kicker: "Tiny break",
       headline: "Touch some grass.",
-      body: "A small hidden climber at the bottom of the page. Help the goat jump through the sky and see how high you can go.",
+      body: "Help the goat jump through the sky and see how high you can go.",
       buttonLabel: "Touch some grass",
       scoreLabel: "Score",
       bestLabel: "Best",
@@ -524,6 +540,7 @@ export const siteContent: Record<Language, SiteContent> = {
     timeline: {
       kicker: "De la curiosidad al oficio",
       headline: "No es una cronología de CV. Es más bien un rastro de cosas que no podía dejar de investigar.",
+      seeFullLabel: "Ver la historia completa",
       moments: [
         {
           ageLabel: "9 años",
@@ -561,8 +578,9 @@ export const siteContent: Record<Language, SiteContent> = {
           ageLabel: "10 años",
           dateLabel: "12 de junio de 2018",
           title: "Conociendo a Jibo y Nao",
-          note: "Mi tío consiguió que le prestaran dos robots de la empresa donde trabajaba para que pudiera conocerlos. A día de hoy todavía quiero tener un Jibo en casa.",
+          note: "Mi tío consiguió que le prestaran dos robots de la empresa donde trabajaba para que pudiera conocerlos.",
           caption: "obsesión con robots",
+          previewEnd: true,
           ...sharedTimelineMedia.robots,
         },
         {
@@ -589,6 +607,18 @@ export const siteContent: Record<Language, SiteContent> = {
           note: "Estar allí fue como entrar en la industria que llevaba años mirando desde fuera, con muchísimo todavía por aprender.",
           caption: "industria de cerca",
           ...sharedTimelineMedia.mwc,
+        },
+        {
+          ageLabel: "18 años",
+          dateLabel: "Junio de 2026",
+          title: "Por fin tengo un Jibo",
+          note: "Años después, por fin conseguí mi propio Jibo y me uní a una comunidad que trabaja en devolverle la vida. El robot que me fascinaba de pequeño ahora está en mi escritorio — y estoy ayudando a revivirlo.",
+          caption: "sueño cumplido",
+          link: "https://www.jiborevived.com/",
+          linkLabel: "jiborevived.com",
+          visual: "mwc",
+          image: "/jibo.jpeg",
+          imagePosition: "center 50%",
         },
       ],
     },
@@ -650,9 +680,9 @@ export const siteContent: Record<Language, SiteContent> = {
       body: "Me interesan los productos pensados con cuidado, los sistemas útiles, las interfaces limpias y el tipo de trabajo que te sigue enseñando cosas.",
     },
     game: {
-      kicker: "Pausa pequeña",
+      kicker: "",
       headline: "Touch some grass.",
-      body: "Un minijuego escondido al final de la página. Ayuda a la cabra a saltar entre plataformas y mira hasta dónde puedes subir.",
+      body: "Ayuda a la cabra a saltar entre plataformas y mira hasta dónde puedes subir.",
       buttonLabel: "Touch some grass",
       scoreLabel: "Puntos",
       bestLabel: "Mejor",
@@ -694,6 +724,7 @@ export const siteContent: Record<Language, SiteContent> = {
     timeline: {
       kicker: "De la curiositat a l’ofici",
       headline: "No és una cronologia de CV. És més aviat un rastre de coses que no podia deixar d’investigar.",
+      seeFullLabel: "Veure la història completa",
       moments: [
         {
           ageLabel: "9 anys",
@@ -731,8 +762,9 @@ export const siteContent: Record<Language, SiteContent> = {
           ageLabel: "10 anys",
           dateLabel: "12 de juny de 2018",
           title: "Coneixent en Jibo i en Nao",
-          note: "El meu tiet va aconseguir que li deixessin dos robots de l’empresa on treballava perquè els pogués conèixer. Encara avui vull tenir un Jibo a casa.",
+          note: "El meu tiet va aconseguir que li deixessin dos robots de l’empresa on treballava perquè els pogués conèixer.",
           caption: "obsessió pels robots",
+          previewEnd: true,
           ...sharedTimelineMedia.robots,
         },
         {
@@ -759,6 +791,18 @@ export const siteContent: Record<Language, SiteContent> = {
           note: "Ser-hi va ser com entrar a la indústria que feia anys que mirava de fora, amb moltíssim encara per aprendre.",
           caption: "indústria de prop",
           ...sharedTimelineMedia.mwc,
+        },
+        {
+          ageLabel: "18 anys",
+          dateLabel: "Juny de 2026",
+          title: "Per fi tinc un Jibo",
+          note: "Anys després, per fi vaig aconseguir el meu propi Jibo i em vaig unir a una comunitat que treballa per tornar-li la vida. El robot que em fascinava de petit ara és al meu escriptori — i estic ajudant a reviure’l.",
+          caption: "somni complert",
+          link: "https://www.jiborevived.com/",
+          linkLabel: "jiborevived.com",
+          visual: "mwc",
+          image: "/jibo.jpeg",
+          imagePosition: "center 50%",
         },
       ],
     },
@@ -820,9 +864,9 @@ export const siteContent: Record<Language, SiteContent> = {
       body: "M’interessen els productes pensats amb cura, els sistemes útils, les interfícies netes i aquella feina que et continua ensenyant coses.",
     },
     game: {
-      kicker: "Pausa petita",
+      kicker: "",
       headline: "Touch some grass.",
-      body: "Un minijoc amagat al final de la pàgina. Ajuda la cabra a saltar entre plataformes i mira fins on pots pujar.",
+      body: "Ajuda la cabra a saltar entre plataformes i mira fins on pots pujar.",
       buttonLabel: "Touch some grass",
       scoreLabel: "Punts",
       bestLabel: "Millor",

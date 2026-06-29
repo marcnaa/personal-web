@@ -1,11 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent } from "react";
-import { Link } from "react-router-dom";
 import type { SiteContent } from "../data/siteContent";
 import type { GameControl, GrassGameHandle } from "../game/grassClimber";
 
 type GrassGameSectionProps = {
   content: SiteContent["game"];
-  href?: string;
 };
 
 function seededRandom(seed: number) {
@@ -64,7 +62,7 @@ function GrassLayer({ variant }: { variant: "back" | "middle" | "front" }) {
   );
 }
 
-export function GrassGameSection({ content, href }: GrassGameSectionProps) {
+export function GrassGameSection({ content }: GrassGameSectionProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [teaserCollapsed, setTeaserCollapsed] = useState(false);
   const [score, setScore] = useState(0);
@@ -258,22 +256,14 @@ export function GrassGameSection({ content, href }: GrassGameSectionProps) {
           <GrassLayer variant="front" />
         </div>
         <div className="section-inner grass-teaser__content" data-reveal>
-          <p className="section-kicker">{content.kicker}</p>
           <h2>{content.headline}</h2>
           <p>{content.body}</p>
-          {href ? (
-            <Link className="grass-button" to={href}>
-              {content.buttonLabel}
-            </Link>
-          ) : (
-            <button className="grass-button" type="button" onClick={openGame}>
-              {content.buttonLabel}
-            </button>
-          )}
+          <button className="grass-button" type="button" onClick={openGame}>
+            {content.buttonLabel}
+          </button>
         </div>
       </div>
 
-      {href ? null : (
       <div className="grass-game-panel" ref={gamePanelRef} aria-hidden={!isOpen}>
         <div className="grass-game-toolbar">
           <div className="grass-scoreboard" aria-live="polite">
@@ -323,7 +313,6 @@ export function GrassGameSection({ content, href }: GrassGameSectionProps) {
           </div>
         </div>
       </div>
-      )}
     </section>
   );
 }

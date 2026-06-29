@@ -3,7 +3,7 @@ import { Layout } from "./components/Layout";
 import { LanguageProvider } from "./i18n";
 import { HomePage } from "./pages/HomePage";
 import { MusicPage } from "./pages/MusicPage";
-import { PlayPage } from "./pages/PlayPage";
+import { StoryPage } from "./pages/StoryPage";
 
 export default function App() {
   return (
@@ -11,8 +11,8 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
+          <Route path="story" element={<StoryPage />} />
           <Route path="music" element={<MusicPage />} />
-          <Route path="play" element={<PlayPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
