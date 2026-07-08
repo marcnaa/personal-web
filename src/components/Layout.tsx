@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { useLanguage } from "../i18n";
 import { BackNav } from "./BackNav";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { SiteBrand } from "./SiteBrand";
 import { SiteNav } from "./SiteNav";
 
 export function Layout() {
@@ -44,7 +45,14 @@ export function Layout() {
         ariaLabel={content.languageLabel}
         onLanguageChange={setLanguage}
       />
-      {isHome ? <SiteNav content={content.nav} /> : <BackNav label={content.nav.home} />}
+      {isHome ? (
+        <>
+          <SiteBrand />
+          <SiteNav content={content.nav} />
+        </>
+      ) : (
+        <BackNav label={content.nav.home} />
+      )}
       <Outlet />
     </main>
   );

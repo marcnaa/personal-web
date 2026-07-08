@@ -10,9 +10,9 @@ type LanguageContextValue = {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 const documentTitles: Record<Language, string> = {
-  en: "Marc Noguera — Software Engineer (React, Python, Swift)",
-  es: "Marc Noguera — Ingeniero de software (React, Python, Swift)",
-  ca: "Marc Noguera — Enginyer de software (React, Python, Swift)",
+  en: "Marc Noguera — Software Engineer (Swift, React, Python)",
+  es: "Marc Noguera — Ingeniero de software (Swift, React, Python)",
+  ca: "Marc Noguera — Enginyer de software (Swift, React, Python)",
 };
 
 const ogLocales: Record<Language, string> = {
