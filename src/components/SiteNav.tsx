@@ -14,8 +14,7 @@ export function SiteNav({ content }: SiteNavProps) {
   const links: NavLink[] = [
     { id: "top", label: content.home },
     { id: "timeline", label: content.story },
-    { id: "now", label: content.now },
-    { id: "work", label: content.work },
+    { id: "projects", label: content.projects },
     { id: "music", label: content.music },
     { id: "contact", label: content.contact },
   ];

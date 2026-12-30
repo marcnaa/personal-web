@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { SiteContent } from "../data/siteContent";
+import { useLanguage } from "../i18n";
 import { TimelineItem } from "./TimelineItem";
 
 type TimelineSectionProps = {
@@ -8,46 +9,39 @@ type TimelineSectionProps = {
 };
 
 export function TimelineSection({ content, full = false }: TimelineSectionProps) {
-  const cutoffIndex = content.moments.findIndex((moment) => moment.previewEnd);
-  const isPreview = !full && cutoffIndex >= 0;
-  const moments = isPreview ? content.moments.slice(0, cutoffIndex + 1) : content.moments;
+  const { pathTo } = useLanguage();
+  const chapters = content.moments.map((moment, index) => ({ moment, number: index + 1 }));
+  const visible = full ? chapters : chapters.filter(({ moment }) => moment.onHome);
+  const Heading = full ? "h1" : "h2";
 
   return (
-    <section className="timeline-section" id="timeline">
+    <section className="timeline-section" id="timeline" data-theme-zone="light">
       <div className="section-inner">
         <div className="section-heading" data-reveal>
           <p className="section-kicker">{content.kicker}</p>
-          <h2>{content.headline}</h2>
+          <Heading>{content.headline}</Heading>
         </div>
 
-        <div className={`timeline-list-wrap${isPreview ? " is-preview" : ""}`}>
-          <div className="timeline-list">
-            {moments.map((moment, index) => (
-              <TimelineItem moment={moment} index={index} key={`${moment.dateLabel}-${moment.title}`} />
-            ))}
-          </div>
-          {isPreview ? <span className="timeline-veil" aria-hidden="true" /> : null}
+        <div className="timeline-list">
+          {visible.map(({ moment, number }, index) => (
+            <TimelineItem
+              moment={moment}
+              number={number}
+              isFirst={index === 0}
+              themeZone={full && moment.startsDark ? "dark" : undefined}
+              key={number}
+            />
+          ))}
         </div>
 
-        {isPreview ? (
+        {full ? null : (
           <div className="timeline-seefull-wrap">
-            <Link
-              className="timeline-seefull"
-              to="/story"
-              onClick={() => {
-                const list = document.getElementById("timeline");
-                const top = list ? list.getBoundingClientRect().top + window.scrollY : 0;
-                sessionStorage.setItem(
-                  "restoreScroll",
-                  JSON.stringify({ anchor: "timeline", rel: window.scrollY - top }),
-                );
-              }}
-            >
+            <Link className="timeline-seefull" to={pathTo("story")}>
               <span>{content.seeFullLabel}</span>
               <span className="timeline-seefull__arrow" aria-hidden="true" />
             </Link>
           </div>
-        ) : null}
+        )}
       </div>
     </section>
   );

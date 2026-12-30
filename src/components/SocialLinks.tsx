@@ -14,7 +14,7 @@ export function SocialLinks({ ariaLabel, variant = "light" }: SocialLinksProps) 
   return (
     <nav className={`social-links social-links--${variant}`} aria-label={ariaLabel}>
       {links.map((link) => (
-        <a href={link.href} key={link.label}>
+        <a href={link.href} rel="me" key={link.label}>
           <span>{link.label}</span>
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <path d="M5.2 3.2h7.6v7.6" />

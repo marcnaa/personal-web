@@ -1,14 +1,13 @@
 import type { CSSProperties } from "react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { MusicAlbum, MusicArtist, SiteContent } from "../data/siteContent";
+import { latestRecordId } from "../data/sectionContent";
+import type { AlbumEntry, MusicAlbum, MusicArtist, SiteContent } from "../data/siteContent";
+import { AlbumCover } from "./AlbumCover";
+import { FallenAlbums } from "./FallenAlbums";
 
 type MusicSectionProps = {
   content: SiteContent["music"];
-};
-
-type AlbumEntry = {
-  artist: MusicArtist;
-  album: MusicAlbum;
+  latestRecordLabel: string;
 };
 
 function getSpotifyEmbedUrl(albumId: string) {
@@ -24,7 +23,7 @@ function getAlbumStyle(album: MusicAlbum) {
   } as CSSProperties;
 }
 
-function formatAlbumLabel(template: string, album: MusicAlbum, artist: MusicArtist) {
+function formatAlbumLabel(template: string, { album, artist }: AlbumEntry) {
   return template.replace("{album}", album.title).replace("{artist}", artist.name);
 }
 
@@ -42,37 +41,14 @@ function ArtistLogo({ artist }: { artist: MusicArtist }) {
   );
 }
 
-function AlbumCover({ album, artistName }: { album: MusicAlbum; artistName: string }) {
-  const [hasCover, setHasCover] = useState(Boolean(album.coverImage));
-
-  if (hasCover) {
-    return (
-      <img
-        alt={`${album.title} album cover`}
-        decoding="async"
-        loading="lazy"
-        onError={() => setHasCover(false)}
-        src={album.coverImage}
-      />
-    );
-  }
-
-  return (
-    <span className="album-cover-fallback" aria-hidden="true">
-      <span>{artistName}</span>
-      <strong>{album.title}</strong>
-    </span>
-  );
-}
-
 function AlbumCard({
   album,
   artist,
   labelTemplate,
   onSelect,
 }: {
-  album: MusicAlbum;
-  artist: MusicArtist;
+  album: AlbumEntry["album"];
+  artist: AlbumEntry["artist"];
   labelTemplate: string;
   onSelect: (originRect: DOMRect | null) => void;
 }) {
@@ -82,7 +58,7 @@ function AlbumCard({
     <article className="album-card" style={getAlbumStyle(album)}>
       <button
         aria-haspopup="dialog"
-        aria-label={formatAlbumLabel(labelTemplate, album, artist)}
+        aria-label={formatAlbumLabel(labelTemplate, { album, artist })}
         className="album-card__button"
         onClick={() => onSelect(coverRef.current?.getBoundingClientRect() ?? null)}
         type="button"
@@ -104,15 +80,20 @@ function AlbumCard({
   );
 }
 
-export function MusicSection({ content }: MusicSectionProps) {
+export function MusicSection({ content, latestRecordLabel }: MusicSectionProps) {
   const albumEntries = useMemo<AlbumEntry[]>(
-    () => content.artists.flatMap((artist) => artist.albums.map((album) => ({ artist, album }))),
-    [content.artists],
+    () => [
+      ...content.artists.flatMap((artist) => artist.albums.map((album) => ({ artist, album }))),
+      ...content.more.albums,
+    ],
+    [content.artists, content.more.albums],
   );
   const [activeAlbumId, setActiveAlbumId] = useState<string | null>(null);
   const originRef = useRef<DOMRect | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const activeEntry = albumEntries.find(({ album }) => album.id === activeAlbumId);
+
+  const latestEntry = albumEntries.find(({ album }) => album.id === latestRecordId);
 
   const openAlbum = (id: string, originRect: DOMRect | null) => {
     originRef.current = originRect;
@@ -171,10 +152,22 @@ export function MusicSection({ content }: MusicSectionProps) {
         <div className="music-intro" data-reveal>
           <p className="section-kicker">{content.kicker}</p>
           <div>
-            <h2>{content.headline}</h2>
+            <h1>{content.headline}</h1>
             <p>{content.body}</p>
           </div>
         </div>
+
+        {latestEntry ? (
+          <section className="latest-record" data-reveal>
+            <p className="handwritten">{latestRecordLabel}</p>
+            <AlbumCard
+              album={latestEntry.album}
+              artist={latestEntry.artist}
+              labelTemplate={content.openAlbumLabel}
+              onSelect={(originRect) => openAlbum(latestEntry.album.id, originRect)}
+            />
+          </section>
+        ) : null}
 
         <div className="music-shelves" aria-label={content.kicker}>
           {content.artists.map((artist) => (
@@ -197,6 +190,12 @@ export function MusicSection({ content }: MusicSectionProps) {
             </section>
           ))}
         </div>
+
+        <FallenAlbums
+          content={content.more}
+          getLabel={(entry) => formatAlbumLabel(content.openAlbumLabel, entry)}
+          onSelect={openAlbum}
+        />
 
         {activeEntry ? (
           <div

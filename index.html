@@ -7,175 +7,28 @@
     <meta name="theme-color" content="#f5f1ea" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
 
-    <title>Marc Noguera — Software Engineer (Swift, React, Python)</title>
-    <meta
-      name="description"
-      content="Marc Noguera is a software engineer at Nemeda building mobile, web and AI products with Swift, React and Python. Based in Igualada, Catalonia."
-    />
-    <meta name="author" content="Marc Noguera" />
-    <meta
-      name="keywords"
-      content="Marc Noguera, software engineer, React developer, Python developer, Swift developer, iOS developer, frontend, backend, mobile, Igualada, Catalonia, product engineer"
-    />
-    <meta
-      name="robots"
-      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-    />
-    <meta name="googlebot" content="index, follow" />
+    <script>
+      // Send returning visitors to the language they last picked, before anything paints.
+      try {
+        const saved = localStorage.getItem("language");
+        const { pathname, search, hash } = location;
+        if ((saved === "es" || saved === "ca") && !/^\/(es|ca)(\/|$)/.test(pathname)) {
+          location.replace(`/${saved}${pathname === "/" ? "" : pathname}${search}${hash}`);
+        }
+      } catch {}
+    </script>
 
-    <link rel="canonical" href="https://marcnoguera.dev/" />
-    <link rel="alternate" hreflang="x-default" href="https://marcnoguera.dev/" />
-    <link rel="alternate" hreflang="en" href="https://marcnoguera.dev/" />
-    <link rel="alternate" hreflang="es" href="https://marcnoguera.dev/" />
-    <link rel="alternate" hreflang="ca" href="https://marcnoguera.dev/" />
+    <!--page-head-->
+    <title>Marc Noguera</title>
+    <!--/page-head-->
+    <meta name="author" content="Marc Noguera" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-    <link rel="preload" as="image" href="/profile-real.jpg" fetchpriority="high" />
-
-    <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content="Marc Noguera" />
-    <meta property="og:title" content="Marc Noguera — Software Engineer" />
-    <meta
-      property="og:description"
-      content="Software engineer at Nemeda building mobile, web and AI products with Swift, React and Python. Based in Igualada, Catalonia."
-    />
-    <meta property="og:url" content="https://marcnoguera.dev/" />
-    <meta property="og:image" content="https://marcnoguera.dev/og-card.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Marc Noguera — Software Engineer, marcnoguera.dev" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="es_ES" />
-    <meta property="og:locale:alternate" content="ca_ES" />
-    <meta property="profile:first_name" content="Marc" />
-    <meta property="profile:last_name" content="Noguera" />
-    <meta property="profile:username" content="marcnaa" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Marc Noguera — Software Engineer" />
-    <meta
-      name="twitter:description"
-      content="Software engineer at Nemeda building mobile, web and AI products with Swift, React and Python. Based in Igualada, Catalonia."
-    />
-    <meta name="twitter:image" content="https://marcnoguera.dev/og-card.png" />
-    <meta name="twitter:image:alt" content="Marc Noguera — Software Engineer, marcnoguera.dev" />
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Person",
-            "@id": "https://marcnoguera.dev/#person",
-            "name": "Marc Noguera",
-            "alternateName": "Marc Noguera Antelo",
-            "givenName": "Marc",
-            "familyName": "Noguera Antelo",
-            "url": "https://marcnoguera.dev/",
-            "image": "https://marcnoguera.dev/profile-real.jpg",
-            "jobTitle": "Software Engineer",
-            "worksFor": {
-              "@type": "Organization",
-              "name": "Nemeda",
-              "url": "https://nemeda.io"
-            },
-            "description": "Software engineer at Nemeda building mobile, web and AI products with Swift, React and Python across product, frontend, backend and mobile.",
-            "birthDate": "2007-10-29",
-            "birthPlace": {
-              "@type": "Place",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Igualada",
-                "addressRegion": "Catalonia",
-                "addressCountry": "ES"
-              }
-            },
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Igualada",
-              "addressRegion": "Catalonia",
-              "addressCountry": "ES"
-            },
-            "nationality": {
-              "@type": "Country",
-              "name": "Spain"
-            },
-            "knowsAbout": [
-              "Software Engineering",
-              "Artificial Intelligence",
-              "Product Development",
-              "React",
-              "TypeScript",
-              "JavaScript",
-              "Python",
-              "Swift",
-              "iOS Development",
-              "Frontend Development",
-              "Backend Development",
-              "Mobile Development",
-              "User Experience",
-              "Robotics",
-              "Arduino"
-            ],
-            "knowsLanguage": [
-              { "@type": "Language", "name": "English", "alternateName": "en" },
-              { "@type": "Language", "name": "Spanish", "alternateName": "es" },
-              { "@type": "Language", "name": "Catalan", "alternateName": "ca" }
-            ],
-            "email": "mailto:marc.noguera@nemeda.io",
-            "sameAs": [
-              "https://www.linkedin.com/in/marc-noguera-antelo/",
-              "https://github.com/marcnaa",
-              "https://www.instagram.com/maaarcna/"
-            ]
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://marcnoguera.dev/#website",
-            "url": "https://marcnoguera.dev/",
-            "name": "Marc Noguera",
-            "description": "Personal website of Marc Noguera, software engineer based in Igualada, Catalonia.",
-            "inLanguage": ["en", "es", "ca"],
-            "publisher": { "@id": "https://marcnoguera.dev/#person" },
-            "author": { "@id": "https://marcnoguera.dev/#person" }
-          },
-          {
-            "@type": "ProfilePage",
-            "@id": "https://marcnoguera.dev/#profilepage",
-            "url": "https://marcnoguera.dev/",
-            "name": "Marc Noguera — Personal website",
-            "inLanguage": "en",
-            "isPartOf": { "@id": "https://marcnoguera.dev/#website" },
-            "about": { "@id": "https://marcnoguera.dev/#person" },
-            "mainEntity": { "@id": "https://marcnoguera.dev/#person" },
-            "primaryImageOfPage": {
-              "@type": "ImageObject",
-              "url": "https://marcnoguera.dev/profile-real.jpg",
-              "contentUrl": "https://marcnoguera.dev/profile-real.jpg"
-            }
-          }
-        ]
-      }
-    </script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      <h1>Marc Noguera</h1>
-      <p>
-        Software engineer at Nemeda, based in Igualada, Catalonia, building mobile, web and AI products with Swift, React and Python.
-        This site requires JavaScript to display the full interactive timeline and content.
-      </p>
-      <ul>
-        <li><a href="https://www.linkedin.com/in/marc-noguera-antelo/">LinkedIn</a></li>
-        <li><a href="https://github.com/marcnaa">GitHub</a></li>
-        <li><a href="mailto:marc.noguera@nemeda.io">Email</a></li>
-        <li><a href="https://www.instagram.com/maaarcna/">Instagram</a></li>
-      </ul>
-    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

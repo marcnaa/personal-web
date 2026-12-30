@@ -1,16 +1,19 @@
 import { useState } from "react";
+import type { SectionContent } from "../data/sectionContent";
 import type { SiteContent } from "../data/siteContent";
+import { BuddyMark } from "./BuddyLogo";
 import { PencilArrow, PencilFrame, PencilUnderline } from "./PencilMarks";
 import { ProfileMeta } from "./ProfileMeta";
 import { SocialLinks } from "./SocialLinks";
 
 type HeroSectionProps = {
+  building: SectionContent["building"];
   content: SiteContent["hero"];
   metaItems: string[];
   socialAriaLabel: string;
 };
 
-export function HeroSection({ content, metaItems, socialAriaLabel }: HeroSectionProps) {
+export function HeroSection({ building, content, metaItems, socialAriaLabel }: HeroSectionProps) {
   const [isPortraitFlipped, setIsPortraitFlipped] = useState(false);
 
   return (
@@ -27,9 +30,11 @@ export function HeroSection({ content, metaItems, socialAriaLabel }: HeroSection
             </span>
             {content.ledeSuffix}
           </p>
+          <p className="hero-intro">{content.intro}</p>
           <ProfileMeta items={metaItems} />
           <div className="hero-actions" aria-label="Primary links">
-            <a href="#timeline">{content.timelineAction}</a>
+            <a href="#building">{content.buildingAction}</a>
+            <a href="#timeline">{content.storyAction}</a>
             <a href="#contact">{content.contactAction}</a>
           </div>
         </div>
@@ -47,15 +52,15 @@ export function HeroSection({ content, metaItems, socialAriaLabel }: HeroSection
               <span className="portrait-coin">
                 <span className="portrait-face portrait-face--front">
                   <img
-                    alt="Portrait of Marc Noguera, software engineer"
-                    src="/profile-real.jpg"
+                    alt="Marc Noguera"
+                    src="/marc-noguera.webp"
                     width="480"
                     height="480"
                     fetchPriority="high"
                   />
                 </span>
                 <span className="portrait-face portrait-face--back">
-                  <img alt={content.aiAlt} src="/profile-alternative.png" width="480" height="480" loading="lazy" />
+                  <img alt={content.aiAlt} src="/marc-noguera-ai.webp" width="480" height="480" loading="lazy" />
                 </span>
               </span>
             </button>
@@ -71,6 +76,18 @@ export function HeroSection({ content, metaItems, socialAriaLabel }: HeroSection
           <SocialLinks ariaLabel={socialAriaLabel} />
         </div>
       </div>
+
+      <a className="hero-building" href="#building">
+        <span className="section-inner">
+          <span className="section-kicker">{building.kicker}</span>
+          <strong>
+            <BuddyMark />
+            {building.title}
+          </strong>
+          <span className="hero-building__tagline">{building.tagline}</span>
+          <span className="hero-building__arrow" aria-hidden="true" />
+        </span>
+      </a>
     </section>
   );
 }

@@ -38,4 +38,4 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
-Sitemap: https://marcnoguera.dev/sitemap.xml
+Sitemap: https://www.marcnoguera.dev/sitemap.xml

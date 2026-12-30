@@ -1,25 +1,30 @@
+import { Link } from "react-router-dom";
 import { languageOptions, type Language } from "../data/siteContent";
+import { rememberLanguage } from "../i18n";
+import { getPagePath, type PageId } from "../routes";
 
 type LanguageSwitcherProps = {
   activeLanguage: Language;
   ariaLabel: string;
-  onLanguageChange: (language: Language) => void;
+  page: PageId;
 };
 
-export function LanguageSwitcher({ activeLanguage, ariaLabel, onLanguageChange }: LanguageSwitcherProps) {
+export function LanguageSwitcher({ activeLanguage, ariaLabel, page }: LanguageSwitcherProps) {
   return (
     <nav className="language-switcher" aria-label={ariaLabel}>
       {languageOptions.map((option) => (
-        <button
+        <Link
+          aria-current={activeLanguage === option.code ? "true" : undefined}
           aria-label={option.name}
-          aria-pressed={activeLanguage === option.code}
           className={activeLanguage === option.code ? "is-active" : ""}
+          hrefLang={option.code}
           key={option.code}
-          onClick={() => onLanguageChange(option.code)}
-          type="button"
+          onClick={() => rememberLanguage(option.code)}
+          state={{ keepScroll: true }}
+          to={getPagePath(option.code, page)}
         >
           {option.label}
-        </button>
+        </Link>
       ))}
     </nav>
   );

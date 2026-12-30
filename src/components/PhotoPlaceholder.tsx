@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { TimelineMoment } from "../data/siteContent";
+import { Sketch } from "./Sketch";
 
 type PhotoPlaceholderProps = {
   moment: TimelineMoment;
@@ -17,17 +18,18 @@ export function PhotoPlaceholder({ moment }: PhotoPlaceholderProps) {
             decoding="async"
             style={{ "--image-position": moment.imagePosition ?? "center" } as CSSProperties}
           />
-          <span>{moment.caption}</span>
         </div>
       </figure>
     );
   }
 
-  return (
-    <figure className={`photo-slot photo-slot--${moment.visual}`} aria-label={`${moment.title} image slot`}>
-      <div className="photo-slot__surface">
-        <span>{moment.caption}</span>
-      </div>
-    </figure>
-  );
+  if (moment.sketch) {
+    return (
+      <figure className="photo-slot photo-slot--sketch">
+        <Sketch name={moment.sketch} />
+      </figure>
+    );
+  }
+
+  return null;
 }

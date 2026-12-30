@@ -13,13 +13,13 @@ export function useScrollTheme() {
       }
 
       const activationLine = window.innerHeight * 0.82;
-      let activeTheme: "light" | "dark" = "light";
+      let activeTheme = "light";
 
       zones.forEach((zone) => {
         const rect = zone.getBoundingClientRect();
 
         if (rect.top <= activationLine) {
-          activeTheme = zone.dataset.themeZone === "dark" ? "dark" : "light";
+          activeTheme = zone.dataset.themeZone || "light";
         }
       });
 
@@ -40,8 +40,12 @@ export function useScrollTheme() {
     updateTheme();
     window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", requestUpdate);
+    // The game turns its own section to night as the goat climbs.
+    const observer = new MutationObserver(requestUpdate);
+    observer.observe(document.body, { attributeFilter: ["data-theme-zone"], subtree: true });
 
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", requestUpdate);
       window.removeEventListener("resize", requestUpdate);
 
