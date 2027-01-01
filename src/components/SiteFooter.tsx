@@ -5,8 +5,8 @@ import { pageNames } from "../seo";
 
 /** Links between the pages, on every page but the home one. */
 export function SiteFooter() {
-  const { language, page, isUnknown, content, pathTo } = useLanguage();
-  const others = pageIds.filter((id) => isUnknown || id !== page);
+  const { language, page, post, isUnknown, content, pathTo } = useLanguage();
+  const others = pageIds.filter((id) => isUnknown || post || id !== page);
 
   return (
     <footer className="site-footer">

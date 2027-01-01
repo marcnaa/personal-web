@@ -1,5 +1,6 @@
 import type { Language } from "./data/siteContent";
-import { getPagePath, type PageId } from "./routes";
+import { getVersions, listPosts, type PostMeta } from "./posts";
+import { getPagePath, getPostPath, type PageId } from "./routes";
 
 /** The host that answers: the bare domain redirects here, so everything has to name this one. */
 export const SITE_URL = "https://www.marcnoguera.dev";
@@ -15,9 +16,9 @@ const languages: Language[] = ["en", "es", "ca"];
 
 /** Short names, for the breadcrumbs and the links at the foot of each page. */
 export const pageNames: Record<Language, Record<PageId, string>> = {
-  en: { home: "Marc Noguera", story: "My story", jibo: "Jibo Harness", uses: "Uses", music: "Music" },
-  es: { home: "Marc Noguera", story: "Mi historia", jibo: "Jibo Harness", uses: "Mi setup", music: "Música" },
-  ca: { home: "Marc Noguera", story: "La meva història", jibo: "Jibo Harness", uses: "El meu setup", music: "Música" },
+  en: { home: "Marc Noguera", story: "My story", jibo: "Jibo Harness", uses: "Uses", blog: "Blog", music: "Music" },
+  es: { home: "Marc Noguera", story: "Mi historia", jibo: "Jibo Harness", uses: "Mi setup", blog: "Blog", music: "Música" },
+  ca: { home: "Marc Noguera", story: "La meva història", jibo: "Jibo Harness", uses: "El meu setup", blog: "Blog", music: "Música" },
 };
 
 const meta: Record<Language, Record<PageId, { title: string; description: string }>> = {
@@ -41,6 +42,11 @@ const meta: Record<Language, Record<PageId, { title: string; description: string
       title: "Uses: hardware and tools — Marc Noguera",
       description:
         "The computers, headphones, phones and software Marc Noguera uses to program, run AI models locally and work on robots.",
+    },
+    blog: {
+      title: "Marc Noguera’s blog",
+      description:
+        "Posts by Marc Noguera about what he builds, such as Jibo Harness and the voice of his Jibo.",
     },
     music: {
       title: "Music: albums I listen to — Marc Noguera",
@@ -69,6 +75,11 @@ const meta: Record<Language, Record<PageId, { title: string; description: string
       description:
         "Los ordenadores, auriculares, móviles y programas que usa Marc Noguera para programar, ejecutar modelos de IA en local y trabajar con robots.",
     },
+    blog: {
+      title: "Blog de Marc Noguera",
+      description:
+        "Los posts de Marc Noguera sobre lo que construye, como Jibo Harness y la voz de su Jibo.",
+    },
     music: {
       title: "Música: los discos que escucho — Marc Noguera",
       description:
@@ -96,6 +107,11 @@ const meta: Record<Language, Record<PageId, { title: string; description: string
       description:
         "Els ordinadors, auriculars, mòbils i programes que fa servir en Marc Noguera per programar, executar models d’IA en local i treballar amb robots.",
     },
+    blog: {
+      title: "Blog d’en Marc Noguera",
+      description:
+        "Els posts d’en Marc Noguera sobre el que construeix, com Jibo Harness i la veu del seu Jibo.",
+    },
     music: {
       title: "Música: els discos que escolto — Marc Noguera",
       description:
@@ -116,6 +132,25 @@ type HeadTag =
 
 type Head = { title: string; tags: HeadTag[] };
 
+/** What a page or a post tells about itself, in one shape. */
+type Target = { url: string; title: string; description: string; image: string; languages: Language[] };
+
+export const getCardPath = ({ slug, language }: PostMeta) => `/blog/${slug}/card-${language}.png`;
+
+const urlOfPost = ({ language, slug }: PostMeta) => `${SITE_URL}${getPostPath(language, slug)}`;
+
+function getTarget(language: Language, page: PageId, post: PostMeta | null): Target {
+  return post
+    ? {
+        url: urlOfPost(post),
+        title: post.title,
+        description: post.description,
+        image: `${SITE_URL}${getCardPath(post)}`,
+        languages: languages.filter((code) => getVersions(post.slug).some((version) => version.language === code)),
+      }
+    : { url: urlOf(language, page), ...meta[language][page], image: CARD, languages };
+}
+
 const urlOf = (language: Language, page: PageId) => `${SITE_URL}${getPagePath(language, page)}`;
 
 const pageTypes: Record<PageId, string> = {
@@ -123,13 +158,13 @@ const pageTypes: Record<PageId, string> = {
   story: "AboutPage",
   jibo: "WebPage",
   uses: "WebPage",
+  blog: "Blog",
   music: "CollectionPage",
 };
 
 /** What the page is about, for search engines: https://schema.org */
-function getStructuredData(language: Language, page: PageId) {
-  const { title, description } = meta[language][page];
-  const url = urlOf(language, page);
+function getStructuredData(language: Language, page: PageId, post: PostMeta | null) {
+  const { url, title, description, image } = getTarget(language, page, post);
   const person = { "@id": `${SITE_URL}/#person` };
 
   const graph: object[] = [
@@ -183,7 +218,24 @@ function getStructuredData(language: Language, page: PageId) {
       inLanguage: languages,
       publisher: person,
     },
-    {
+    post
+      ? {
+          "@type": "BlogPosting",
+          "@id": `${url}#page`,
+          url,
+          mainEntityOfPage: url,
+          headline: title,
+          description,
+          image,
+          inLanguage: language,
+          datePublished: post.date,
+          dateModified: post.updated ?? post.date,
+          author: person,
+          publisher: person,
+          isPartOf: { "@id": `${urlOf(language, "blog")}#page` },
+          breadcrumb: { "@id": `${url}#breadcrumb` },
+        }
+      : {
       "@type": pageTypes[page],
       "@id": `${url}#page`,
       url,
@@ -196,6 +248,9 @@ function getStructuredData(language: Language, page: PageId) {
       ...(page === "home" || page === "story" ? { mainEntity: person } : {}),
       ...(page === "jibo" ? { mainEntity: { "@id": `${SITE_URL}/#jibo-harness` } } : {}),
       ...(page === "home" ? {} : { breadcrumb: { "@id": `${url}#breadcrumb` } }),
+      ...(page === "blog"
+        ? { blogPost: listPosts(language).map((item) => ({ "@id": `${urlOfPost(item)}#page`, headline: item.title })) }
+        : {}),
     },
   ];
 
@@ -215,12 +270,10 @@ function getStructuredData(language: Language, page: PageId) {
     graph.push({
       "@type": "BreadcrumbList",
       "@id": `${url}#breadcrumb`,
-      itemListElement: (["home", page] as PageId[]).map((id, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        name: pageNames[language][id],
-        item: urlOf(language, id),
-      })),
+      itemListElement: [
+        ...(["home", page] as PageId[]).map((id) => ({ name: pageNames[language][id], item: urlOf(language, id) })),
+        ...(post ? [{ name: title, item: url }] : []),
+      ].map((item, i) => ({ "@type": "ListItem", position: i + 1, ...item })),
     });
   }
   return { "@context": "https://schema.org", "@graph": graph };
@@ -232,7 +285,7 @@ const metaTag = (key: "name" | "property", name: string, content: string): HeadT
 });
 
 /** `page` is null for an address that does not exist. */
-export function getPageHead(language: Language, page: PageId | null): Head {
+export function getPageHead(language: Language, page: PageId | null, post: PostMeta | null = null): Head {
   if (page === null) {
     return {
       title: `${notFoundContent[language].title} — Marc Noguera`,
@@ -240,21 +293,25 @@ export function getPageHead(language: Language, page: PageId | null): Head {
     };
   }
 
-  const { title, description } = meta[language][page];
-  const url = urlOf(language, page);
+  const { url, title, description, image, languages: written } = getTarget(language, page, post);
   const alternate = (hreflang: string, target: Language): HeadTag => ({
     tag: "link",
-    attributes: { rel: "alternate", hreflang, href: urlOf(target, page) },
+    attributes: {
+      rel: "alternate",
+      hreflang,
+      href: post ? `${SITE_URL}${getPostPath(target, post.slug)}` : urlOf(target, page),
+    },
   });
 
   return {
-    title,
+    title: post ? `${title} — Marc Noguera` : title,
     tags: [
       metaTag("name", "description", description),
+      metaTag("name", "author", "Marc Noguera"),
       metaTag("name", "robots", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"),
       { tag: "link", attributes: { rel: "canonical", href: url } },
-      alternate("x-default", "en"),
-      ...languages.map((code) => alternate(code, code)),
+      alternate("x-default", written[0]),
+      ...written.map((code) => alternate(code, code)),
       metaTag("property", "og:type", page === "home" ? "profile" : "article"),
       ...(page === "home"
         ? [
@@ -263,16 +320,22 @@ export function getPageHead(language: Language, page: PageId | null): Head {
             metaTag("property", "profile:username", "marcnaa"),
           ]
         : []),
+      ...(post
+        ? [
+            metaTag("property", "article:published_time", post.date),
+            metaTag("property", "article:modified_time", post.updated ?? post.date),
+          ]
+        : []),
       metaTag("property", "og:site_name", "Marc Noguera"),
       metaTag("property", "og:title", title),
       metaTag("property", "og:description", description),
       metaTag("property", "og:url", url),
-      metaTag("property", "og:image", CARD),
+      metaTag("property", "og:image", image),
       metaTag("property", "og:image:width", "1200"),
       metaTag("property", "og:image:height", "630"),
-      metaTag("property", "og:image:alt", "Marc Noguera, software engineer"),
+      metaTag("property", "og:image:alt", post ? title : "Marc Noguera, software engineer"),
       metaTag("property", "og:locale", ogLocales[language]),
-      ...languages
+      ...written
         .filter((code) => code !== language)
         .map((code) => metaTag("property", "og:locale:alternate", ogLocales[code])),
       metaTag("name", "twitter:card", "summary_large_image"),
@@ -280,15 +343,15 @@ export function getPageHead(language: Language, page: PageId | null): Head {
         tag: "script",
         attributes: { type: "application/ld+json" },
         // A "<" could close the script tag.
-        text: JSON.stringify(getStructuredData(language, page)).replaceAll("<", "\\u003c"),
+        text: JSON.stringify(getStructuredData(language, page, post)).replaceAll("<", "\\u003c"),
       },
     ],
   };
 }
 
 /** Keeps <head> in step with client-side navigation. */
-export function applyPageHead(language: Language, page: PageId | null) {
-  const { title, tags } = getPageHead(language, page);
+export function applyPageHead(language: Language, page: PageId | null, post: PostMeta | null) {
+  const { title, tags } = getPageHead(language, page, post);
   document.documentElement.lang = language;
   document.title = title;
   document.head.querySelectorAll("[data-page-head]").forEach((element) => element.remove());
@@ -307,8 +370,8 @@ const escapeHtml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** The same tags as a string, for the prerender step. */
-export function renderPageHead(language: Language, page: PageId | null) {
-  const { title, tags } = getPageHead(language, page);
+export function renderPageHead(language: Language, page: PageId | null, post: PostMeta | null = null) {
+  const { title, tags } = getPageHead(language, page, post);
   return [
     `<title>${escapeHtml(title)}</title>`,
     ...(page === "home" ? ['<link rel="preload" as="image" href="/marc-noguera.webp" fetchpriority="high" />'] : []),
@@ -333,25 +396,38 @@ const sitemapImages: Partial<Record<PageId, string[]>> = {
   jibo: ["/jibo.jpeg", "/timeline-jibo-nao.webp"],
 };
 
-export function renderSitemap(pages: PageId[]) {
-  const urls = languages.flatMap((language) =>
-    pages.map((page) => {
-      const alternates = [["x-default", "en"], ...languages.map((code) => [code, code])].map(
-        ([hreflang, code]) =>
-          `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${urlOf(code as Language, page)}" />`,
-      );
-      const images = (sitemapImages[page] ?? []).map(
-        (path) => `    <image:image><image:loc>${SITE_URL}${path}</image:loc></image:image>`,
-      );
-      return [
-        "  <url>",
-        `    <loc>${urlOf(language, page)}</loc>`,
-        `    <lastmod>${UPDATED}</lastmod>`,
-        ...alternates,
-        ...images,
-        "  </url>",
-      ].join("\n");
+type SitemapEntry = { paths: [Language, string][]; updated: string; images: string[] };
+
+export function renderSitemap(pages: PageId[], posts: PostMeta[]) {
+  const entries: SitemapEntry[] = [
+    ...pages.map((page) => ({
+      paths: languages.map((code): [Language, string] => [code, getPagePath(code, page)]),
+      updated: page === "blog" && posts[0] && posts[0].date > UPDATED ? posts[0].date : UPDATED,
+      images: sitemapImages[page] ?? [],
+    })),
+    ...[...new Set(posts.map(({ slug }) => slug))].map((slug) => {
+      const versions = languages.flatMap((code) => getVersions(slug).filter(({ language }) => language === code));
+      return {
+        paths: versions.map(({ language }): [Language, string] => [language, getPostPath(language, slug)]),
+        updated: versions[0].updated ?? versions[0].date,
+        images: versions[0].cover ? [versions[0].cover] : [],
+      };
     }),
+  ];
+
+  const urls = entries.flatMap(({ paths, updated, images }) =>
+    paths.map(([, path]) =>
+      [
+        "  <url>",
+        `    <loc>${SITE_URL}${path}</loc>`,
+        `    <lastmod>${updated}</lastmod>`,
+        ...[["x-default", paths[0][1]], ...paths].map(
+          ([hreflang, href]) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${SITE_URL}${href}" />`,
+        ),
+        ...images.map((image) => `    <image:image><image:loc>${SITE_URL}${image}</image:loc></image:image>`),
+        "  </url>",
+      ].join("\n"),
+    ),
   );
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">

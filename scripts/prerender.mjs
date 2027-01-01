@@ -1,7 +1,8 @@
 // Writes one static HTML file per page and language, plus the 404 page and the sitemap. Runs after both Vite builds.
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
-import { renderNotFound, renderPages, renderSitemap } from "../dist-ssr/entry-server.js";
+import { dirname, join } from "node:path";
+import { renderCard } from "./card.mjs";
+import { getCards, renderNotFound, renderPages, renderSitemap } from "../dist-ssr/entry-server.js";
 
 const template = await readFile("dist/index.html", "utf8");
 const headPattern = /<!--page-head-->[\s\S]*?<!--\/page-head-->/;
@@ -10,7 +11,7 @@ if (!headPattern.test(template) || !template.includes('<div id="root"></div>')) 
   throw new Error("index.html is missing the page-head markers or the empty root");
 }
 
-const pages = renderPages();
+const pages = await renderPages();
 
 const fill = ({ path, language, head, html }) =>
   template
@@ -25,6 +26,15 @@ for (const page of pages) {
 }
 
 await writeFile("dist/404.html", fill(renderNotFound()));
+const cards = getCards();
+await Promise.all(
+  cards.map(async (card) => {
+    const file = join("dist", card.path);
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, await renderCard(card));
+  }),
+);
+
 await writeFile("dist/sitemap.xml", renderSitemap());
 await rm("dist-ssr", { recursive: true });
-console.log(`Prerendered ${pages.length} pages`);
+console.log(`Prerendered ${pages.length} pages and ${cards.length} cards`);

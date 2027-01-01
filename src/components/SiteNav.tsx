@@ -7,16 +7,21 @@ type SiteNavProps = {
 
 type NavLink = {
   id: string;
-  label: string;
+  /** Without one the section has no tab, and none is marked while in it. */
+  label?: string;
 };
 
 export function SiteNav({ content }: SiteNavProps) {
-  const links: NavLink[] = [
+  // Every section of the home page, in its order, so that the marked tab is always where you are.
+  const sections: NavLink[] = [
     { id: "top", label: content.home },
+    { id: "building", label: "Buddy" },
     { id: "timeline", label: content.story },
-    { id: "projects", label: content.projects },
+    { id: "blog", label: "Blog" },
+    { id: "now", label: content.now },
     { id: "music", label: content.music },
     { id: "contact", label: content.contact },
+    { id: "game" },
   ];
 
   const [progress, setProgress] = useState(0);
@@ -35,11 +40,11 @@ export function SiteNav({ content }: SiteNavProps) {
       setIsScrolled(window.scrollY > window.innerHeight * 0.6);
 
       const activationLine = window.innerHeight * 0.4;
-      let current = links[0].id;
-      for (const link of links) {
-        const section = document.getElementById(link.id);
+      let current = sections[0].id;
+      for (const { id } of sections) {
+        const section = document.getElementById(id);
         if (section && section.getBoundingClientRect().top <= activationLine) {
-          current = link.id;
+          current = id;
         }
       }
       setActiveId(current);
@@ -69,7 +74,7 @@ export function SiteNav({ content }: SiteNavProps) {
     <nav className="site-nav" aria-label={content.ariaLabel}>
       <span className="site-nav__progress" aria-hidden="true" style={{ scale: `${progress} 1` }} />
       <ul className="site-nav__links">
-        {links.map((link) => (
+        {sections.filter((section) => section.label).map((link) => (
           <li key={link.id}>
             <a
               href={`#${link.id}`}

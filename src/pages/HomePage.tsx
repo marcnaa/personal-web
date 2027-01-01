@@ -3,8 +3,8 @@ import { BuildingSection } from "../components/BuildingSection";
 import { ContactSection } from "../components/ContactSection";
 import { GrassGameSection } from "../components/GrassGameSection";
 import { HeroSection } from "../components/HeroSection";
+import { LatestPostsSection } from "../components/LatestPostsSection";
 import { NowSection } from "../components/NowSection";
-import { ProjectsSection } from "../components/ProjectsSection";
 import { TimelineSection } from "../components/TimelineSection";
 import { useInitialHashScroll } from "../hooks/useInitialHashScroll";
 import { useReveal } from "../hooks/useReveal";
@@ -28,7 +28,7 @@ export function HomePage() {
       />
       <BuildingSection content={sections.building} />
       <TimelineSection content={content.timeline} />
-      <ProjectsSection content={content.projects} />
+      <LatestPostsSection />
       <NowSection content={sections.now} />
       <BeyondSection content={sections.beyond} music={content.music} />
       <ContactSection content={content.contact} socialAriaLabel={content.socialAriaLabel} />

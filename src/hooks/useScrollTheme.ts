@@ -23,7 +23,9 @@ export function useScrollTheme() {
         }
       });
 
-      root.dataset.theme = activeTheme;
+      if (root.dataset.theme !== activeTheme) {
+        root.dataset.theme = activeTheme;
+      }
     };
 
     const requestUpdate = () => {

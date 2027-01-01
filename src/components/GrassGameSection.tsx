@@ -145,6 +145,7 @@ export function GrassGameSection({ content }: GrassGameSectionProps) {
     <section
       ref={sectionRef}
       className="grass-section"
+      id="game"
       data-state={state}
       data-theme-zone={isNight ? "dark" : "light"}
       aria-labelledby="grass-title"

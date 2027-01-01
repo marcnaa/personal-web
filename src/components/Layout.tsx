@@ -1,6 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { useLanguage } from "../i18n";
+import { pageNames } from "../seo";
 import { BackNav } from "./BackNav";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { SiteBrand } from "./SiteBrand";
@@ -8,11 +9,12 @@ import { SiteFooter } from "./SiteFooter";
 import { SiteNav } from "./SiteNav";
 
 export function Layout() {
-  const { language, page, isUnknown, content } = useLanguage();
+  const { language, page, post, isUnknown, content } = useLanguage();
   const location = useLocation();
   const handledKey = useRef<string | null>(null);
 
-  useEffect(() => {
+  // Before the new page is painted, and before it looks at what is on screen to reveal it.
+  useLayoutEffect(() => {
     // Guard contra la doble ejecución de efectos de StrictMode en dev.
     if (handledKey.current === location.key) {
       return;
@@ -34,6 +36,7 @@ export function Layout() {
         activeLanguage={language}
         ariaLabel={content.languageLabel}
         page={page}
+        post={post}
       />
       {isHome ? (
         <>
@@ -41,7 +44,7 @@ export function Layout() {
           <SiteNav content={content.nav} />
         </>
       ) : (
-        <BackNav label={content.nav.home} />
+        <BackNav label={post ? pageNames[language].blog : content.nav.home} page={post ? "blog" : "home"} />
       )}
       <Outlet />
       {isHome ? null : <SiteFooter />}

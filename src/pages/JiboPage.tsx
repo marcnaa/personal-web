@@ -1,63 +1,21 @@
+import { Link } from "react-router-dom";
+import { HotelMode } from "../components/HotelMode";
+import { JiboMap } from "../components/JiboMap";
 import { VoiceSample } from "../components/VoiceSample";
-import type { SectionContent } from "../data/sectionContent";
+import { placesContent } from "../data/placesContent";
 import { voiceSamples } from "../data/voiceSamples";
 import { useReveal } from "../hooks/useReveal";
 import { useScrollTheme } from "../hooks/useScrollTheme";
 import { useLanguage } from "../i18n";
-
-function MapArrow() {
-  return (
-    <svg className="jibo-map__arrow" viewBox="0 0 64 24" aria-hidden="true">
-      <path d="M5 13C22 10 41 10 59 12M13 5L5 13L14 20M51 5L59 12L50 20" />
-    </svg>
-  );
-}
-
-function JiboMap({ content }: { content: SectionContent["jibo"]["how"] }) {
-  const [server, mac] = content.listeners;
-
-  return (
-    <div className="jibo-map" role="group" aria-label={content.mapLabel} data-reveal>
-      <div className="jibo-map__box">
-        <strong>{content.phone.title}</strong>
-        <span>{content.phone.text}</span>
-      </div>
-      <MapArrow />
-      <div className="jibo-map__box jibo-map__robot">
-        <p className="handwritten">{content.robotLabel}</p>
-        <ul>
-          {content.robotParts.map((part) => (
-            <li key={part.title}>
-              <strong>{part.title}</strong>
-              <span>{part.text}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <MapArrow />
-      <div className="jibo-map__help">
-        <div className="jibo-map__box">
-          <strong>{server.title}</strong>
-          <span>{server.text}</span>
-        </div>
-        <span className="handwritten">{content.or}</span>
-        <div className="jibo-map__box">
-          <strong>{mac.title}</strong>
-          <span>{mac.text}</span>
-        </div>
-      </div>
-      <MapArrow />
-      <div className="jibo-map__box">
-        <strong>{content.model.title}</strong>
-        <span>{content.model.text}</span>
-      </div>
-    </div>
-  );
-}
+import { findPost } from "../posts";
+import { getPostPath } from "../routes";
 
 export function JiboPage() {
-  const { sections } = useLanguage();
+  const { language, sections } = useLanguage();
+  const voicePost = findPost(language, "jibo-voice");
+  const harnessPost = findPost(language, "jibo-harness");
   const content = sections.jibo;
+  const places = placesContent[language];
 
   useScrollTheme();
   useReveal();
@@ -116,6 +74,11 @@ export function JiboPage() {
                   <VoiceSample key={sample.language} sample={sample} />
                 ))}
               </div>
+              {voicePost ? (
+                <Link className="arrow-link" to={getPostPath(language, voicePost.slug)}>
+                  {voicePost.title}
+                </Link>
+              ) : null}
             </div>
             <dl className="jibo-specs" data-reveal>
               {content.voice.specs.map((spec) => (
@@ -158,6 +121,22 @@ export function JiboPage() {
             ))}
           </ol>
           <JiboMap content={content.how} />
+          {harnessPost ? (
+            <Link className="arrow-link" to={getPostPath(language, harnessPost.slug)}>
+              {harnessPost.title}
+            </Link>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="jibo-section" data-theme-zone="light">
+        <div className="section-inner">
+          <div className="section-heading" data-reveal>
+            <p className="section-kicker">{places.kicker}</p>
+            <h2>{places.headline}</h2>
+            <p className="section-lede">{places.body}</p>
+          </div>
+          <HotelMode language={language} />
         </div>
       </section>
 

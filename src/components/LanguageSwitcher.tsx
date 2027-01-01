@@ -1,15 +1,17 @@
 import { Link } from "react-router-dom";
 import { languageOptions, type Language } from "../data/siteContent";
 import { rememberLanguage } from "../i18n";
-import { getPagePath, type PageId } from "../routes";
+import type { PostMeta } from "../posts";
+import { getTranslatedPath, type PageId } from "../routes";
 
 type LanguageSwitcherProps = {
   activeLanguage: Language;
   ariaLabel: string;
   page: PageId;
+  post: PostMeta | null;
 };
 
-export function LanguageSwitcher({ activeLanguage, ariaLabel, page }: LanguageSwitcherProps) {
+export function LanguageSwitcher({ activeLanguage, ariaLabel, page, post }: LanguageSwitcherProps) {
   return (
     <nav className="language-switcher" aria-label={ariaLabel}>
       {languageOptions.map((option) => (
@@ -21,7 +23,7 @@ export function LanguageSwitcher({ activeLanguage, ariaLabel, page }: LanguageSw
           key={option.code}
           onClick={() => rememberLanguage(option.code)}
           state={{ keepScroll: true }}
-          to={getPagePath(option.code, page)}
+          to={getTranslatedPath(option.code, page, post)}
         >
           {option.label}
         </Link>

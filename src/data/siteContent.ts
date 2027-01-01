@@ -55,7 +55,7 @@ export type SiteContent = {
     ariaLabel: string;
     home: string;
     story: string;
-    projects: string;
+    now: string;
     music: string;
     contact: string;
     backToTop: string;
@@ -80,24 +80,6 @@ export type SiteContent = {
     headline: string;
     seeFullLabel: string;
     moments: TimelineMoment[];
-  };
-  projects: {
-    kicker: string;
-    headline: string;
-    items: Array<{
-      tag: string;
-      name: string;
-      role: string;
-      text: string;
-      stack: string[];
-      image: string;
-      /** The image is a logo, so it is not cropped to fill the card. */
-      isLogo?: boolean;
-      link?: string;
-      /** Internal page to link to, instead of `link`. */
-      page?: PageId;
-      linkLabel: string;
-    }>;
   };
   music: {
     kicker: string;
@@ -471,7 +453,7 @@ export const siteContent: Record<Language, SiteContent> = {
       ariaLabel: "Section navigation",
       home: "Home",
       story: "Story",
-      projects: "Projects",
+      now: "Now",
       music: "Music",
       contact: "Contact",
       backToTop: "Back to top",
@@ -582,33 +564,6 @@ export const siteContent: Record<Language, SiteContent> = {
         },
       ],
     },
-    projects: {
-      kicker: "Selected projects",
-      headline: "My own project, and my job.",
-      items: [
-        {
-          tag: "Personal project",
-          name: "Jibo Harness",
-          role: "From the robot to the server",
-          text: "A social robot whose servers shut down. I’ve built the software that runs on it, a voice model with 13.7 million parameters, the iPhone app and the server.",
-          stack: ["Go", "C", "SwiftUI", "Reverse engineering"],
-          image: "/jibo.jpeg",
-          page: "jibo",
-          linkLabel: "How it works",
-        },
-        {
-          tag: "Work · 2024 — Now",
-          name: "Nemeda",
-          role: "Software Engineer",
-          text: "AI products for companies. I build native iOS apps in Swift, web apps with React and Python, and now the agents behind Computer Buddy.",
-          stack: ["Swift", "React", "Python"],
-          image: "/nemeda-logo.svg",
-          isLogo: true,
-          link: "https://nemeda.io",
-          linkLabel: "nemeda.io",
-        },
-      ],
-    },
     music: {
       kicker: "Music",
       headline: "Albums I like.",
@@ -651,7 +606,7 @@ export const siteContent: Record<Language, SiteContent> = {
       ariaLabel: "Navegación de secciones",
       home: "Inicio",
       story: "Historia",
-      projects: "Proyectos",
+      now: "Ahora",
       music: "Música",
       contact: "Contacto",
       backToTop: "Volver arriba",
@@ -762,33 +717,6 @@ export const siteContent: Record<Language, SiteContent> = {
         },
       ],
     },
-    projects: {
-      kicker: "Proyectos",
-      headline: "Mi proyecto propio y mi trabajo.",
-      items: [
-        {
-          tag: "Proyecto personal",
-          name: "Jibo Harness",
-          role: "Del robot al servidor",
-          text: "Un robot social cuyos servidores cerraron. He hecho el software que corre en él, un modelo de voz de 13,7 millones de parámetros, la app para iPhone y el servidor.",
-          stack: ["Go", "C", "SwiftUI", "Ingeniería inversa"],
-          image: "/jibo.jpeg",
-          page: "jibo",
-          linkLabel: "Cómo funciona",
-        },
-        {
-          tag: "Trabajo · 2024 — Hoy",
-          name: "Nemeda",
-          role: "Software Engineer",
-          text: "Productos de IA para empresas. Desarrollo apps nativas de iOS en Swift, aplicaciones web con React y Python, y ahora los agentes de Computer Buddy.",
-          stack: ["Swift", "React", "Python"],
-          image: "/nemeda-logo.svg",
-          isLogo: true,
-          link: "https://nemeda.io",
-          linkLabel: "nemeda.io",
-        },
-      ],
-    },
     music: {
       kicker: "Música",
       headline: "Discos que me gustan.",
@@ -831,7 +759,7 @@ export const siteContent: Record<Language, SiteContent> = {
       ariaLabel: "Navegació de seccions",
       home: "Inici",
       story: "Història",
-      projects: "Projectes",
+      now: "Ara",
       music: "Música",
       contact: "Contacte",
       backToTop: "Tornar a dalt",
@@ -939,33 +867,6 @@ export const siteContent: Record<Language, SiteContent> = {
         {
           title: "Continuo desmuntant coses.",
           sketch: "open",
-        },
-      ],
-    },
-    projects: {
-      kicker: "Projectes",
-      headline: "El meu projecte propi i la meva feina.",
-      items: [
-        {
-          tag: "Projecte personal",
-          name: "Jibo Harness",
-          role: "Del robot al servidor",
-          text: "Un robot social els servidors del qual van tancar. He fet el programari que hi corre, un model de veu de 13,7 milions de paràmetres, l’app per a iPhone i el servidor.",
-          stack: ["Go", "C", "SwiftUI", "Enginyeria inversa"],
-          image: "/jibo.jpeg",
-          page: "jibo",
-          linkLabel: "Com funciona",
-        },
-        {
-          tag: "Feina · 2024 — Avui",
-          name: "Nemeda",
-          role: "Software Engineer",
-          text: "Productes d'IA per a empreses. Desenvolupo apps natives d’iOS en Swift, aplicacions web amb React i Python, i ara els agents de Computer Buddy.",
-          stack: ["Swift", "React", "Python"],
-          image: "/nemeda-logo.svg",
-          isLogo: true,
-          link: "https://nemeda.io",
-          linkLabel: "nemeda.io",
         },
       ],
     },

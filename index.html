@@ -9,10 +9,11 @@
 
     <script>
       // Send returning visitors to the language they last picked, before anything paints.
+      // Not from a post: links to them are shared in the language they were written in.
       try {
         const saved = localStorage.getItem("language");
         const { pathname, search, hash } = location;
-        if ((saved === "es" || saved === "ca") && !/^\/(es|ca)(\/|$)/.test(pathname)) {
+        if ((saved === "es" || saved === "ca") && !/^\/((es|ca)(\/|$)|blog\/.)/.test(pathname)) {
           location.replace(`/${saved}${pathname === "/" ? "" : pathname}${search}${hash}`);
         }
       } catch {}
@@ -21,7 +22,6 @@
     <!--page-head-->
     <title>Marc Noguera</title>
     <!--/page-head-->
-    <meta name="author" content="Marc Noguera" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />

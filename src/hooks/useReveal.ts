@@ -18,7 +18,8 @@ export function useReveal() {
           }
         });
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.12 },
+      // As soon as it comes in, so that nobody waits for a text that is already on screen.
+      { rootMargin: "0px 0px -4% 0px" },
     );
 
     elements.forEach((element) => {
