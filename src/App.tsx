@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { LanguageProvider } from "./i18n";
@@ -32,6 +33,8 @@ export default function App() {
           </Route>
         ))}
       </Routes>
+      {/* Counts visits without cookies. What it keeps is told in the privacy page. */}
+      <Analytics />
     </LanguageProvider>
   );
 }

@@ -2039,7 +2039,7 @@ a {
 }
 
 /* The site's own controls step aside while the goat is up there. */
-:root[data-playing] :is(.site-nav, .site-nav__top, .site-brand, .language-switcher, .cookie-notice) {
+:root[data-playing] :is(.site-nav, .site-nav__top, .site-brand, .language-switcher) {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -2838,7 +2838,7 @@ a {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-/* ─── Privacy and cookies ─── */
+/* ─── /privacy ─── */
 
 .privacy h1 {
   margin: 0;
@@ -2861,81 +2861,6 @@ a {
   line-height: 1.7;
 }
 
-.cookie-settings {
-  padding: 6px 0;
-  border: 0;
-  background: none;
-  color: var(--ink-soft);
-  font: inherit;
-  font-size: 0.94rem;
-  text-rendering: inherit;
-  cursor: pointer;
-}
-
-.cookie-settings:hover {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.cookie-notice {
-  position: fixed;
-  z-index: 20;
-  bottom: 20px;
-  left: 20px;
-  width: min(430px, calc(100vw - 40px));
-  padding: 18px 20px 20px;
-  border: 1px solid var(--line-strong);
-  border-radius: 16px;
-  background: var(--paper);
-  color: var(--ink-soft);
-  font-size: 0.92rem;
-  line-height: 1.6;
-  box-shadow: 0 14px 36px rgba(23, 23, 23, 0.16);
-}
-
-.cookie-notice p {
-  margin: 0;
-}
-
-.cookie-notice a {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.cookie-notice div {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.cookie-notice button,
-.privacy .cookie-settings {
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.cookie-notice button:hover,
-.privacy .cookie-settings:hover {
-  border-color: var(--accent);
-  text-decoration: none;
-}
-
-.privacy .cookie-settings {
-  margin-top: 28px;
-}
-
-:is(.cookie-notice, .cookie-settings, .contact-privacy) :focus-visible,
-.cookie-settings:focus-visible,
 .contact-privacy:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
