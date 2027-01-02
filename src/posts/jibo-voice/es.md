@@ -1,6 +1,6 @@
 ---
 title: Cómo hice la voz de Jibo, paso a paso
-description: De una descripción escrita a un modelo de 27 MB que habla dentro del robot. Qué cambié en cada versión y cómo sonaba, con los audios.
+description: Un TTS de 27 MB que habla español e inglés dentro del robot, en un chip de 2014. Qué cambié en cada versión y cómo sonaba, con los audios.
 date: 2027-01-01
 kicker: Jibo Harness
 cover: /jibo.jpeg

@@ -1,8 +1,8 @@
-// Writes one static HTML file per page and language, plus the 404 page and the sitemap. Runs after both Vite builds.
+// Writes one static HTML file per page and language, plus the 404 page, the sitemap, the feeds and llms.txt. Runs after both Vite builds.
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { renderCard } from "./card.mjs";
-import { getCards, renderNotFound, renderPages, renderSitemap } from "../dist-ssr/entry-server.js";
+import { getCards, getTextFiles, renderNotFound, renderPages } from "../dist-ssr/entry-server.js";
 
 const template = await readFile("dist/index.html", "utf8");
 const headPattern = /<!--page-head-->[\s\S]*?<!--\/page-head-->/;
@@ -35,6 +35,8 @@ await Promise.all(
   }),
 );
 
-await writeFile("dist/sitemap.xml", renderSitemap());
+for (const { path, text } of getTextFiles()) {
+  await writeFile(join("dist", path), text);
+}
 await rm("dist-ssr", { recursive: true });
 console.log(`Prerendered ${pages.length} pages and ${cards.length} cards`);

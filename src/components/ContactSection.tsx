@@ -1,4 +1,8 @@
+import { Link } from "react-router-dom";
+import { aboutContent } from "../data/aboutContent";
 import type { SiteContent } from "../data/siteContent";
+import { useLanguage } from "../i18n";
+import { pageNames } from "../seo";
 import { SocialLinks } from "./SocialLinks";
 
 type ContactSectionProps = {
@@ -7,6 +11,8 @@ type ContactSectionProps = {
 };
 
 export function ContactSection({ content, socialAriaLabel }: ContactSectionProps) {
+  const { language, pathTo } = useLanguage();
+
   return (
     <section className="contact-section" id="contact" data-theme-zone="light">
       <div className="section-inner contact-grid">
@@ -17,6 +23,12 @@ export function ContactSection({ content, socialAriaLabel }: ContactSectionProps
         <div className="contact-copy" data-reveal>
           <p>{content.body}</p>
           <SocialLinks ariaLabel={socialAriaLabel} />
+          <Link className="arrow-link" to={pathTo("about")}>
+            {aboutContent[language].linkLabel}
+          </Link>
+          <Link className="contact-privacy" to={pathTo("privacy")}>
+            {pageNames[language].privacy}
+          </Link>
         </div>
       </div>
     </section>

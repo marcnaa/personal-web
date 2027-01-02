@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { useLanguage } from "../i18n";
 import { pageNames } from "../seo";
 import { BackNav } from "./BackNav";
+import { CookieNotice } from "./CookieNotice";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { SiteBrand } from "./SiteBrand";
 import { SiteFooter } from "./SiteFooter";
@@ -48,6 +49,7 @@ export function Layout() {
       )}
       <Outlet />
       {isHome ? null : <SiteFooter />}
+      <CookieNotice />
     </main>
   );
 }

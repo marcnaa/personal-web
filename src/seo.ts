@@ -5,8 +5,20 @@ import { getPagePath, getPostPath, type PageId } from "./routes";
 /** The host that answers: the bare domain redirects here, so everything has to name this one. */
 export const SITE_URL = "https://www.marcnoguera.dev";
 
-/** When the pages last changed in a way worth telling search engines. */
-export const UPDATED = "2026-12-30";
+/** When each page last changed in a way worth telling search engines. */
+const updated: Record<PageId, string> = {
+  home: "2027-01-02",
+  about: "2027-01-02",
+  story: "2026-12-30",
+  jibo: "2027-01-01",
+  uses: "2026-12-30",
+  blog: "2027-01-01",
+  music: "2026-12-30",
+  privacy: "2027-01-02",
+};
+
+/** For people who need it, not for whoever is searching. */
+const unlisted: PageId[] = ["privacy"];
 
 const PORTRAIT = `${SITE_URL}/profile-real.jpg`;
 const CARD = `${SITE_URL}/og-card.png`;
@@ -16,9 +28,9 @@ const languages: Language[] = ["en", "es", "ca"];
 
 /** Short names, for the breadcrumbs and the links at the foot of each page. */
 export const pageNames: Record<Language, Record<PageId, string>> = {
-  en: { home: "Marc Noguera", story: "My story", jibo: "Jibo Harness", uses: "Uses", blog: "Blog", music: "Music" },
-  es: { home: "Marc Noguera", story: "Mi historia", jibo: "Jibo Harness", uses: "Mi setup", blog: "Blog", music: "Música" },
-  ca: { home: "Marc Noguera", story: "La meva història", jibo: "Jibo Harness", uses: "El meu setup", blog: "Blog", music: "Música" },
+  en: { home: "Marc Noguera", about: "About me", story: "My story", jibo: "Jibo Harness", uses: "Uses", blog: "Blog", music: "Music", privacy: "Privacy and cookies" },
+  es: { home: "Marc Noguera", about: "Sobre mí", story: "Mi historia", jibo: "Jibo Harness", uses: "Mi setup", blog: "Blog", music: "Música", privacy: "Privacidad y cookies" },
+  ca: { home: "Marc Noguera", about: "Sobre mi", story: "La meva història", jibo: "Jibo Harness", uses: "El meu setup", blog: "Blog", music: "Música", privacy: "Privacitat i galetes" },
 };
 
 const meta: Record<Language, Record<PageId, { title: string; description: string }>> = {
@@ -27,6 +39,11 @@ const meta: Record<Language, Record<PageId, { title: string; description: string
       title: "Marc Noguera — Software Engineer, AI Agents & Robotics",
       description:
         "Marc Noguera is a software engineer from Igualada, near Barcelona. He works on Computer Buddy at Nemeda and makes Jibo Harness, new software for the Jibo robot.",
+    },
+    about: {
+      title: "Who is Marc Noguera: software engineer, AI agents and robots",
+      description:
+        "Marc Noguera is a software engineer at Nemeda, from Igualada (Barcelona). What he works on: Computer Buddy, Jibo Harness, a TTS for a 2014 chip and local AI models.",
     },
     story: {
       title: "My story — Marc Noguera, software engineer",
@@ -53,12 +70,21 @@ const meta: Record<Language, Record<PageId, { title: string; description: string
       description:
         "Marc Noguera’s record shelf: Olivia Rodrigo, Taylor Swift, Sabrina Carpenter, Conan Gray, Lady Gaga, Ariana Grande and more, with a link to each album.",
     },
+    privacy: {
+      title: "Privacy and cookies — Marc Noguera",
+      description: "What data marcnoguera.dev uses, what for and what your rights are.",
+    },
   },
   es: {
     home: {
       title: "Marc Noguera — Software engineer, agentes de IA y robótica",
       description:
         "Marc Noguera es software engineer, de Igualada (Barcelona). Trabaja en Computer Buddy, en Nemeda, y hace Jibo Harness, software nuevo para el robot Jibo.",
+    },
+    about: {
+      title: "Quién es Marc Noguera: software engineer, agentes de IA y robots",
+      description:
+        "Marc Noguera es software engineer en Nemeda, de Igualada (Barcelona). En qué trabaja: Computer Buddy, Jibo Harness, un TTS para un chip de 2014 y modelos de IA en local.",
     },
     story: {
       title: "Mi historia — Marc Noguera, software engineer",
@@ -85,12 +111,21 @@ const meta: Record<Language, Record<PageId, { title: string; description: string
       description:
         "La estantería de discos de Marc Noguera: Olivia Rodrigo, Taylor Swift, Sabrina Carpenter, Conan Gray, Lady Gaga, Ariana Grande y más, con enlace a cada álbum.",
     },
+    privacy: {
+      title: "Privacidad y cookies — Marc Noguera",
+      description: "Qué datos usa marcnoguera.dev, para qué y qué derechos tienes.",
+    },
   },
   ca: {
     home: {
       title: "Marc Noguera — Enginyer de software, agents d’IA i robòtica",
       description:
         "En Marc Noguera és enginyer de software, d’Igualada. Treballa en Computer Buddy, a Nemeda, i fa Jibo Harness, programari nou per al robot Jibo.",
+    },
+    about: {
+      title: "Qui és en Marc Noguera: enginyer de software, agents d’IA i robots",
+      description:
+        "En Marc Noguera és enginyer de software a Nemeda, d’Igualada. En què treballa: Computer Buddy, Jibo Harness, un TTS per a un xip del 2014 i models d’IA en local.",
     },
     story: {
       title: "La meva història — Marc Noguera, enginyer de software",
@@ -117,6 +152,10 @@ const meta: Record<Language, Record<PageId, { title: string; description: string
       description:
         "La prestatgeria de discos d’en Marc Noguera: Olivia Rodrigo, Taylor Swift, Sabrina Carpenter, Conan Gray, Lady Gaga, Ariana Grande i més, amb enllaç a cada àlbum.",
     },
+    privacy: {
+      title: "Privacitat i galetes — Marc Noguera",
+      description: "Quines dades fa servir marcnoguera.dev, per a què i quins drets tens.",
+    },
   },
 };
 
@@ -134,6 +173,8 @@ type Head = { title: string; tags: HeadTag[] };
 
 /** What a page or a post tells about itself, in one shape. */
 type Target = { url: string; title: string; description: string; image: string; languages: Language[] };
+
+export const getFeedPath = (language: Language) => `${getPagePath(language, "blog")}/feed.xml`;
 
 export const getCardPath = ({ slug, language }: PostMeta) => `/blog/${slug}/card-${language}.png`;
 
@@ -155,11 +196,13 @@ const urlOf = (language: Language, page: PageId) => `${SITE_URL}${getPagePath(la
 
 const pageTypes: Record<PageId, string> = {
   home: "ProfilePage",
+  about: "AboutPage",
   story: "AboutPage",
   jibo: "WebPage",
   uses: "WebPage",
   blog: "Blog",
   music: "CollectionPage",
+  privacy: "WebPage",
 };
 
 /** What the page is about, for search engines: https://schema.org */
@@ -242,10 +285,10 @@ function getStructuredData(language: Language, page: PageId, post: PostMeta | nu
       name: title,
       description,
       inLanguage: language,
-      dateModified: UPDATED,
+      dateModified: updated[page],
       isPartOf: { "@id": `${SITE_URL}/#website` },
       author: person,
-      ...(page === "home" || page === "story" ? { mainEntity: person } : {}),
+      ...(page === "home" || page === "about" || page === "story" ? { mainEntity: person } : {}),
       ...(page === "jibo" ? { mainEntity: { "@id": `${SITE_URL}/#jibo-harness` } } : {}),
       ...(page === "home" ? {} : { breadcrumb: { "@id": `${url}#breadcrumb` } }),
       ...(page === "blog"
@@ -308,10 +351,25 @@ export function getPageHead(language: Language, page: PageId | null, post: PostM
     tags: [
       metaTag("name", "description", description),
       metaTag("name", "author", "Marc Noguera"),
-      metaTag("name", "robots", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"),
+      metaTag(
+        "name",
+        "robots",
+        unlisted.includes(page)
+          ? "noindex, follow"
+          : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      ),
       { tag: "link", attributes: { rel: "canonical", href: url } },
       alternate("x-default", written[0]),
       ...written.map((code) => alternate(code, code)),
+      {
+        tag: "link",
+        attributes: {
+          rel: "alternate",
+          type: "application/rss+xml",
+          title: meta[language].blog.title,
+          href: `${SITE_URL}${getFeedPath(language)}`,
+        },
+      },
       metaTag("property", "og:type", page === "home" ? "profile" : "article"),
       ...(page === "home"
         ? [
@@ -386,6 +444,7 @@ export function renderPageHead(language: Language, page: PageId | null, post: Po
 /** Pictures worth finding in an image search. */
 const sitemapImages: Partial<Record<PageId, string[]>> = {
   home: ["/marc-noguera.webp"],
+  about: ["/marc-noguera.webp"],
   story: [
     "/timeline-opening-computer.webp",
     "/timeline-jibo-nao.webp",
@@ -400,9 +459,9 @@ type SitemapEntry = { paths: [Language, string][]; updated: string; images: stri
 
 export function renderSitemap(pages: PageId[], posts: PostMeta[]) {
   const entries: SitemapEntry[] = [
-    ...pages.map((page) => ({
+    ...pages.filter((page) => !unlisted.includes(page)).map((page) => ({
       paths: languages.map((code): [Language, string] => [code, getPagePath(code, page)]),
-      updated: page === "blog" && posts[0] && posts[0].date > UPDATED ? posts[0].date : UPDATED,
+      updated: page === "blog" && posts[0] && posts[0].date > updated.blog ? posts[0].date : updated[page],
       images: sitemapImages[page] ?? [],
     })),
     ...[...new Set(posts.map(({ slug }) => slug))].map((slug) => {
@@ -433,5 +492,57 @@ export function renderSitemap(pages: PageId[], posts: PostMeta[]) {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.join("\n")}
 </urlset>
+`;
+}
+
+/** For readers of feeds, and another way for search engines to find a new post. */
+export function renderFeed(language: Language) {
+  const { title, description } = meta[language].blog;
+  const items = listPosts(language).map((post) =>
+    [
+      "  <item>",
+      `    <title>${escapeHtml(post.title)}</title>`,
+      `    <link>${urlOfPost(post)}</link>`,
+      `    <guid>${urlOfPost(post)}</guid>`,
+      `    <pubDate>${new Date(post.date).toUTCString()}</pubDate>`,
+      `    <description>${escapeHtml(post.description)}</description>`,
+      "  </item>",
+    ].join("\n"),
+  );
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>${escapeHtml(title)}</title>
+  <link>${urlOf(language, "blog")}</link>
+  <description>${escapeHtml(description)}</description>
+  <language>${language}</language>
+  <atom:link href="${SITE_URL}${getFeedPath(language)}" rel="self" type="application/rss+xml" />
+${items.join("\n")}
+</channel>
+</rss>
+`;
+}
+
+/** The site in plain text for AI assistants: https://llmstxt.org */
+export function renderLlms(pages: PageId[]) {
+  const link = (name: string, url: string, about: string) => `- [${name}](${url}): ${about}`;
+  return `# Marc Noguera
+
+> ${meta.en.about.description}
+
+Also in Spanish (${urlOf("es", "home")}) and Catalan (${urlOf("ca", "home")}).
+
+## Pages
+
+${pages
+  .filter((page) => !unlisted.includes(page))
+  .map((page) => link(pageNames.en[page], urlOf("en", page), meta.en[page].description))
+  .join("\n")}
+
+## Posts
+
+${listPosts("en")
+  .map((post) => link(post.title, urlOfPost(post), post.description))
+  .join("\n")}
 `;
 }

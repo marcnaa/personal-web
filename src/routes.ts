@@ -3,11 +3,13 @@ import { findPost, getVersions, type PostMeta } from "./posts";
 
 export const pageSlugs = {
   home: "",
+  about: "about",
   story: "story",
   jibo: "jibo",
   uses: "uses",
   blog: "blog",
   music: "music",
+  privacy: "privacy",
 } as const;
 
 export type PageId = keyof typeof pageSlugs;

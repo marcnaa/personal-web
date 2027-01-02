@@ -5,7 +5,7 @@ import App from "./App";
 import type { Language } from "./data/siteContent";
 import { loadBody, posts } from "./posts";
 import { getPagePath, getPostPath, languageBases, pageIds } from "./routes";
-import { getCardPath, renderPageHead, renderSitemap as renderSitemapFor } from "./seo";
+import { getCardPath, getFeedPath, renderFeed, renderLlms, renderPageHead, renderSitemap } from "./seo";
 
 const languages = Object.keys(languageBases) as Language[];
 
@@ -44,4 +44,9 @@ export function renderNotFound() {
   return { path: "/404", language: "en", head: renderPageHead("en", null), html: renderApp("/404") };
 }
 
-export const renderSitemap = () => renderSitemapFor(pageIds, posts);
+/** Files that are only for machines. */
+export const getTextFiles = () => [
+  { path: "/sitemap.xml", text: renderSitemap(pageIds, posts) },
+  { path: "/llms.txt", text: renderLlms(pageIds) },
+  ...languages.map((language) => ({ path: getFeedPath(language), text: renderFeed(language) })),
+];

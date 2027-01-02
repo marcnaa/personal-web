@@ -1,6 +1,6 @@
 ---
 title: Com vaig fer la veu d’en Jibo, pas a pas
-description: D’una descripció escrita a un model de 27 MB que parla dins del robot. Què vaig canviar a cada versió i com sonava, amb els àudios.
+description: Un TTS de 27 MB que parla castellà i anglès dins del robot, en un xip del 2014. Què vaig canviar a cada versió i com sonava, amb els àudios.
 date: 2027-01-01
 kicker: Jibo Harness
 cover: /jibo.jpeg

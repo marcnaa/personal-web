@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "../i18n";
 import { pageIds } from "../routes";
 import { pageNames } from "../seo";
+import { CookieSettings } from "./CookieNotice";
 
 /** Links between the pages, on every page but the home one. */
 export function SiteFooter() {
@@ -16,6 +17,7 @@ export function SiteFooter() {
             {pageNames[language][id]}
           </Link>
         ))}
+        <CookieSettings />
       </nav>
     </footer>
   );
